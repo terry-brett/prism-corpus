@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism-corpus"
+version = "0.1.0.dev0"
+description = "PRISM (Procedural Research Inventory for Synthetic Messaging): Deterministic, defanged synthetic message and benign-twin corpus generator for security ML and HCI research."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Terry Brett", email = "trrybrett@yahoo.co.uk" },
+]
+keywords = [
+  "cybersecurity",
+  "phishing-research",
+  "synthetic-data",
+  "usable-security",
+  "corpus-generation",
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+llm = [
+  "httpx>=0.27",
+]
+dev = [
+  "mypy>=1.11",
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "types-PyYAML>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/terry-brett/prism-corpus"
+Repository = "https://github.com/terry-brett/prism-corpus"
+Issues = "https://github.com/terry-brett/prism-corpus/issues"
+
+[project.scripts]
+prism = "prism_corpus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+prism_corpus = ["py.typed", "blueprints/*.yaml", "locales/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
