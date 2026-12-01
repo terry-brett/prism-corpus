@@ -2,7 +2,7 @@
 
 **PRISM** (*Procedural Research Inventory for Synthetic Messaging*) is an offline-first Python library and CLI for generating reproducible, defanged synthetic messaging corpora and matched benign twins across SMS, email, and social direct messages.
 
-> **Status:** Early development (`v0.1.0.dev0` skeleton).
+> **Status:** Early development (`v0.1.0a1` skeleton).
 
 ## Architecture
 

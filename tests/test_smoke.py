@@ -9,7 +9,7 @@ from prism_corpus.cli import main
 
 
 def test_version_is_defined() -> None:
-    assert __version__ == "0.1.0.dev0"
+    assert __version__ == "0.1.0a1"
 
 
 def test_cli_no_args_prints_help(capsys: pytest.CaptureFixture[str]) -> None:
