@@ -24,7 +24,7 @@ def load_builtin_blueprints() -> list[Blueprint]:
     # load all .yaml files in the _BLUEPRINTS_DIR directory
     blueprints: list[Blueprint] = []
     seen_ids: set[str] = set()  # track ids so no two files can share the same id
-    for path in sorted(_BLUEPRINTS_DIR.glob("*.yaml")):
+    for path in sorted(_BLUEPRINTS_DIR.rglob("*.yaml")):
         blueprint = load_blueprint(path)
         if blueprint.blueprint_id in seen_ids:
             raise ValueError(f"Duplicate blueprint_id '{blueprint.blueprint_id}' in {path.name}.")

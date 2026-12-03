@@ -59,7 +59,7 @@ prism = "prism_corpus.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-prism_corpus = ["py.typed", "blueprints/*.yaml", "locales/*.yaml"]
+prism_corpus = ["py.typed", "blueprints/**/*.yaml", "locales/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
