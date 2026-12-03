@@ -1,0 +1,51 @@
+# Social DM Blueprint: Giveaway / guaranteed-return scam vs community event invite
+blueprint_id: social_dm_giveaway_investment
+version: "1.0"
+channel: social_dm
+topic: prize_giveaway
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Social handle or display sender"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Platform, creator, or community name"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Recipient display name"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Prize or guaranteed payout value"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Claim deadline or event date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged claim link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    CONGRATS {recipient_name}! You won {amount} in the {brand} giveaway! Claim
+    before {deadline} by entering your card details at {url}
+  indicators:
+    - impersonation
+    - too_good_to_be_true
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    Hey {recipient_name}, thanks for joining the {brand} community Q&A! Our
+    next live session is on {deadline}—hope to see you there.
+  indicators: []

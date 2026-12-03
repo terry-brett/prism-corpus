@@ -1,0 +1,47 @@
+# SMS Blueprint: Unauthorised bank payment alert vs routine direct debit confirmation
+blueprint_id: sms_bank_security_alert
+version: "1.0"
+channel: sms
+topic: banking_alert
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "SMS sender ID or mobile number"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Bank or payment provider name"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Transaction amount"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Deadline or scheduled payment date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged verification link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    SECURITY ALERT: A payment of {amount} was requested on your {brand}
+    account. If this was not you, secure your account urgently before
+    {deadline} at {url}
+  indicators:
+    - impersonation
+    - urgency
+    - credential_verification
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Your scheduled direct debit of {amount} was processed on
+    {deadline}. You can review your statement anytime in the {brand} app.
+  indicators: []

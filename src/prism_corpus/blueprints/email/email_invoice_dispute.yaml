@@ -1,0 +1,74 @@
+# Email Blueprint: Fake high-value invoice cancellation trap vs standard order receipt
+blueprint_id: email_invoice_dispute
+version: "1.0"
+channel: email
+topic: invoice_billing
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Sender email address"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Retailer or subscription service name"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Customer display name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Invoice or order reference"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Billed amount"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Dispute deadline or dispatch date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged cancellation link"
+
+malicious:
+  sender_slot: sender
+  subject_template: "Invoice #{tracking_id}: {amount} charge authorised on your {brand} account"
+  body_template: |
+    Dear Customer,
+
+    Thank you for your {brand} purchase (Invoice #{tracking_id}). A charge of
+    {amount} will be debited from your account today.
+
+    If you did not authorise this purchase, cancel the transaction urgently
+    before {deadline} by verifying your payment details here:
+
+    {url}
+
+    {brand} Billing Team
+  indicators:
+    - impersonation
+    - generic_greeting
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+    - auth_header_failure
+
+safe_twin:
+  sender_slot: sender
+  subject_template: "{brand} order confirmation #{tracking_id}"
+  body_template: |
+    Hi {recipient_name},
+
+    Thanks for your order #{tracking_id} with {brand}. Your payment of {amount}
+    has been processed and your items are scheduled to ship by {deadline}.
+
+    A separate dispatch notification will follow once your order is on its way.
+
+    Best wishes,
+    {brand} Orders
+  indicators: []

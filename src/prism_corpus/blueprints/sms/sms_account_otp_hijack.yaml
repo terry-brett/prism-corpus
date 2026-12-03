@@ -1,0 +1,42 @@
+# SMS Blueprint: OTP / MFA interception lure vs genuine one-time passcode notice
+blueprint_id: sms_account_otp_hijack
+version: "1.0"
+channel: sms
+topic: mfa_verification
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "SMS sender ID or mobile number"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Online service or platform name"
+  otp_code:
+    slot_type: otp_code
+    required: true
+    description: "Six-digit one-time verification code"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged account reset link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    {brand} Alert: Unauthorised sign-in detected on your account. Enter reset
+    code {otp_code} immediately at {url} to prevent permanent suspension.
+  indicators:
+    - impersonation
+    - urgency
+    - credential_verification
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    {otp_code} is your {brand} verification code. Never share this code or
+    enter it via unsolicited links. {brand} staff will never ask for it.
+  indicators: []

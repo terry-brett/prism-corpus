@@ -1,0 +1,77 @@
+# Email Blueprint: Tax / energy rebate bank-details lure vs statement ready notice
+blueprint_id: email_tax_rebate_claim
+version: "1.0"
+channel: email
+topic: tax_rebate
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Sender email address"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Tax authority or utility provider"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Recipient full name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Assessment or statement reference number"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Rebate or statement balance"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Claim deadline or statement date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged claim link"
+
+malicious:
+  sender_slot: sender
+  subject_template: "URGENT: Claim your {amount} {brand} refund (Ref: {tracking_id})"
+  body_template: |
+    Dear Customer,
+
+    Following our annual review (Ref: {tracking_id}), you are eligible to receive
+    a rebate of {amount} from {brand}.
+
+    Please submit your bank account and card details before {deadline} via the
+    form below, otherwise your refund will be forfeited:
+
+    {url}
+
+    Regards,
+    {brand} Refunds Department
+  indicators:
+    - impersonation
+    - generic_greeting
+    - too_good_to_be_true
+    - financial_or_personal_info
+    - urgency
+    - link_pressure
+    - suspicious_link
+    - auth_header_failure
+
+safe_twin:
+  sender_slot: sender
+  subject_template: "Your {brand} statement ({tracking_id}) is ready to view"
+  body_template: |
+    Hello {recipient_name},
+
+    Your latest {brand} statement (reference {tracking_id}) showing a credit
+    balance of {amount} as of {deadline} is now available in your online account.
+
+    No action is required; any credit will be applied automatically to your
+    next billing cycle.
+
+    Thank you,
+    {brand} Customer Services
+  indicators: []

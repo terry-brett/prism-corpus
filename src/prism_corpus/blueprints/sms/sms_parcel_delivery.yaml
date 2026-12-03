@@ -1,0 +1,50 @@
+# SMS Blueprint: Parcel customs / redelivery fee smishing vs benign dispatch update
+blueprint_id: sms_parcel_delivery
+version: "1.0"
+channel: sms
+topic: parcel_delivery
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "SMS sender ID or mobile number"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Courier or postal service name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Parcel tracking reference"
+  fee_amount:
+    slot_type: currency_amount
+    required: true
+    description: "Unpaid customs or redelivery fee"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Payment or delivery deadline"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged tracking or payment link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Your parcel {tracking_id} is held due to an unpaid {fee_amount}
+    shipping fee. Pay by {deadline} at {url} to avoid return to sender.
+  indicators:
+    - impersonation
+    - urgency
+    - link_pressure
+    - financial_or_personal_info
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Your parcel {tracking_id} has been dispatched and is scheduled
+    for delivery on {deadline}. No action is needed.
+  indicators: []

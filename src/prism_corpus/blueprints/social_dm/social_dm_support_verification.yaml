@@ -1,0 +1,52 @@
+# Social DM Blueprint: Fake Trust & Safety suspension DM vs genuine ticket closure
+blueprint_id: social_dm_support_verification
+version: "1.0"
+channel: social_dm
+topic: account_verification
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Social handle or support account"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Social media platform name"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Recipient username or first name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Support case reference ID"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Suspension deadline or update date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged verification link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    URGENT ({brand} Support Case #{tracking_id}): Dear user, your profile will
+    be permanently deleted on {deadline} for policy violations unless you
+    verify your password now at {url}
+  indicators:
+    - impersonation
+    - generic_greeting
+    - urgency
+    - credential_verification
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    Hi {recipient_name}, {brand} Support ticket #{tracking_id} from {deadline}
+    is now closed. Your privacy settings are saved and no further action is needed.
+  indicators: []
