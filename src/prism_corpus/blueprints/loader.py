@@ -1,8 +1,11 @@
 """YAML loader and discovery utilities for structural blueprints."""
 
 from __future__ import annotations
+
 from pathlib import Path
+
 import yaml
+
 from prism_corpus.schemas.blueprint import Blueprint
 
 # get parent directory of yaml blueprints
