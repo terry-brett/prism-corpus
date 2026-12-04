@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from pydantic import ValidationError
 
 from prism_corpus.blueprints import load_blueprint, load_builtin_blueprints
