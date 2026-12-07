@@ -1,0 +1,139 @@
+# Hindi / India (hi_IN) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: hi_IN
+country_calling_prefix: "+919000000"
+phone_subscriber_digits: 3
+currency_symbol: "₹"
+
+small_amounts:
+  - "₹49"
+  - "₹79"
+  - "₹99"
+  - "₹149"
+  - "₹199"
+
+large_amounts:
+  - "₹4,850"
+  - "₹12,400"
+  - "₹24,990"
+  - "₹48,500"
+  - "₹85,000"
+
+tracking_prefixes:
+  - "IN"
+  - "IP"
+  - "BDT"
+  - "DLV"
+
+deadlines:
+  - "18:00 IST today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 17:00"
+  - "31 July"
+
+person_names:
+  - "Aarav Sharma"
+  - "Ananya Verma"
+  - "Rohan Gupta"
+  - "Diya Nair"
+  - "Vikram Singh"
+  - "Neha Iyer"
+  - "Arjun Mehta"
+  - "Kavya Reddy"
+
+malicious_url_paths:
+  - "/pay-delivery-charge"
+  - "/kyc-update-now"
+  - "/upi-security-alert"
+  - "/itr-refund-claim"
+  - "/cancel-emi-bill"
+
+safe_url_paths:
+  - "/track-consignment"
+  - "/netbanking/status"
+  - "/statements"
+  - "/orders"
+  - "/support/cases"
+
+brands:
+  - name: "India Post"
+    slug: "indiapost"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "INDPST"
+    safe_domain: "indiapost.gov.in.example"
+    spoof_domains:
+      - "indiapost-customs-fee.test"
+      - "speedpost-parcel-in.invalid"
+
+  - name: "Blue Dart"
+    slug: "bluedart"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "BLUDRT"
+    safe_domain: "bluedart.com.example"
+    spoof_domains:
+      - "bluedart-address-fee.test"
+      - "track-bluedart-in.invalid"
+
+  - name: "State Bank of India"
+    slug: "sbi"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "SBIBNK"
+    safe_domain: "onlinesbi.sbi.example"
+    spoof_domains:
+      - "sbi-yono-kyc-verify.test"
+      - "alert-onlinesbi-in.invalid"
+
+  - name: "HDFC Bank"
+    slug: "hdfcbank"
+    topics: ["banking_alert"]
+    sms_sender_id: "HDFCBK"
+    safe_domain: "hdfcbank.com.example"
+    spoof_domains:
+      - "hdfc-upi-block-alert.test"
+      - "secure-hdfcbank-in.invalid"
+
+  - name: "Income Tax India"
+    slug: "incometaxin"
+    topics: ["tax_rebate"]
+    sms_sender_id: "ITDEPT"
+    safe_domain: "incometax.gov.in.example"
+    spoof_domains:
+      - "incometax-itr-refund-in.test"
+      - "efiling-rebate-in.invalid"
+
+  - name: "Tata Power"
+    slug: "tatapower"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "TATAPW"
+    safe_domain: "tatapower.com.example"
+    spoof_domains:
+      - "tatapower-bill-subsidy.test"
+      - "pay-tatapower-in.invalid"
+
+  - name: "BharatCloud IT"
+    slug: "bharatcloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "BHCLUD"
+    safe_domain: "bharatcloud.in.example"
+    spoof_domains:
+      - "bharatcloud-sso-expiry.test"
+      - "portal-bharatcloud.invalid"
+
+  - name: "Flipkart"
+    slug: "flipkart"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "FLPKRT"
+    safe_domain: "flipkart.com.example"
+    spoof_domains:
+      - "flipkart-order-cancel.test"
+      - "flipkart-mega-prize.invalid"
+
+  - name: "MitroSocial"
+    slug: "mitrosocial"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "MITRID"
+    safe_domain: "mitrosocial.example.org"
+    spoof_domains:
+      - "mitrosocial-safety-help.test"
+      - "clip-mitrosocial-login.invalid"

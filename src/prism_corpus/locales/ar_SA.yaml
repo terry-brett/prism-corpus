@@ -1,0 +1,138 @@
+# Modern Standard Arabic / Saudi Arabia (ar_SA) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: ar_SA
+country_calling_prefix: "+966500000"
+phone_subscriber_digits: 3
+currency_symbol: "SAR "
+
+small_amounts:
+  - "SAR 9.50"
+  - "SAR 12.00"
+  - "SAR 15.75"
+  - "SAR 19.00"
+  - "SAR 24.00"
+
+large_amounts:
+  - "SAR 450.00"
+  - "SAR 980.00"
+  - "SAR 1,850.00"
+  - "SAR 3,600.00"
+  - "SAR 7,200.00"
+
+tracking_prefixes:
+  - "SA"
+  - "SPL"
+  - "ARX"
+
+deadlines:
+  - "18:00 AST today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Thursday 17:00"
+  - "30 June"
+
+person_names:
+  - "Omar Al-Harbi"
+  - "Noura Al-Qahtani"
+  - "Faisal Al-Otaibi"
+  - "Sara Al-Dosari"
+  - "Khalid Al-Zahrani"
+  - "Reem Al-Shehri"
+  - "Tariq Al-Ghamdi"
+  - "Lina Al-Mutairi"
+
+malicious_url_paths:
+  - "/customs-fee-sa"
+  - "/verify-nafath-id"
+  - "/card-hold-alert"
+  - "/vat-refund-claim"
+  - "/dispute-sadad-bill"
+
+safe_url_paths:
+  - "/track-shipment"
+  - "/portal/overview"
+  - "/statements"
+  - "/orders"
+  - "/support"
+
+brands:
+  - name: "SPL Saudi Post"
+    slug: "splonline"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "SPL"
+    safe_domain: "splonline.com.sa.example"
+    spoof_domains:
+      - "spl-parcel-fee-sa.test"
+      - "delivery-splonline-sa.invalid"
+
+  - name: "Aramex"
+    slug: "aramex"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Aramex"
+    safe_domain: "aramex.com.example"
+    spoof_domains:
+      - "aramex-customs-pay.test"
+      - "track-aramex-shipment.invalid"
+
+  - name: "Al Rajhi Bank"
+    slug: "alrajhi"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "AlRajhi"
+    safe_domain: "alrajhibank.com.sa.example"
+    spoof_domains:
+      - "alrajhi-security-check.test"
+      - "verify-alrajhibank-sa.invalid"
+
+  - name: "STC Bank"
+    slug: "stcbank"
+    topics: ["banking_alert"]
+    sms_sender_id: "STCBank"
+    safe_domain: "stcbank.com.sa.example"
+    spoof_domains:
+      - "stcbank-wallet-lock.test"
+      - "auth-stcbank-sa.invalid"
+
+  - name: "ZATCA Tax Authority"
+    slug: "zatca"
+    topics: ["tax_rebate"]
+    sms_sender_id: "ZATCA"
+    safe_domain: "zatca.gov.sa.example"
+    spoof_domains:
+      - "zatca-vat-rebate-sa.test"
+      - "refund-zatca-gov.invalid"
+
+  - name: "Saudi Electricity SEC"
+    slug: "seco"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "Alkahraba"
+    safe_domain: "se.com.sa.example"
+    spoof_domains:
+      - "sec-bill-credit-sa.test"
+      - "invoice-alkahraba.invalid"
+
+  - name: "RiyadhCloud IT"
+    slug: "riyadhcloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "RiyadhIT"
+    safe_domain: "riyadhcloud.sa.example"
+    spoof_domains:
+      - "riyadhcloud-sso-verify.test"
+      - "portal-riyadhcloud.invalid"
+
+  - name: "Jarir Bookstore"
+    slug: "jarir"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Jarir"
+    safe_domain: "jarir.com.example"
+    spoof_domains:
+      - "jarir-invoice-cancel.test"
+      - "jarir-prize-draw.invalid"
+
+  - name: "MajlisSocial"
+    slug: "majlissocial"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "MajlisID"
+    safe_domain: "majlissocial.example.org"
+    spoof_domains:
+      - "majlissocial-support-sa.test"
+      - "clip-majlissocial-login.invalid"

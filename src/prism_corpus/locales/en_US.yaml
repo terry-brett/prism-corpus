@@ -1,0 +1,141 @@
+# US English (en_US) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: en_US
+# NANP fictional 555-01xx telephone range (+1-202-555-0100 to 0199)
+country_calling_prefix: "+120255501"
+phone_subscriber_digits: 2
+currency_symbol: "$"
+
+small_amounts:
+  - "$1.95"
+  - "$2.49"
+  - "$2.99"
+  - "$3.75"
+  - "$4.50"
+
+large_amounts:
+  - "$94.50"
+  - "$185.00"
+  - "$340.25"
+  - "$725.00"
+  - "$1,400.00"
+  - "$2,650.00"
+
+tracking_prefixes:
+  - "USPS"
+  - "FDX"
+  - "UPS"
+  - "US"
+
+deadlines:
+  - "6:00 PM EST today"
+  - "11:59 PM tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 5:00 PM"
+  - "April 15"
+
+person_names:
+  - "Taylor Brooks"
+  - "Jordan Rivera"
+  - "Maya Lin"
+  - "Ethan Carter"
+  - "Samantha Nguyen"
+  - "Marcus Johnson"
+  - "Elena Ramirez"
+  - "Noah Zimmerman"
+
+malicious_url_paths:
+  - "/redelivery-fee"
+  - "/verify-login"
+  - "/fraud-review"
+  - "/tax-refund-claim"
+  - "/dispute-invoice"
+
+safe_url_paths:
+  - "/track"
+  - "/account/activity"
+  - "/statements"
+  - "/orders"
+  - "/help/cases"
+
+brands:
+  - name: "USPS"
+    slug: "usps"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "USPS"
+    safe_domain: "usps.com.example"
+    spoof_domains:
+      - "usps-redelivery-fee.test"
+      - "track-usps-package.invalid"
+
+  - name: "FedEx"
+    slug: "fedex"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "FedEx"
+    safe_domain: "fedex.com.example"
+    spoof_domains:
+      - "fedex-customs-hold.test"
+      - "delivery-fedex-us.invalid"
+
+  - name: "Chase"
+    slug: "chase"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Chase"
+    safe_domain: "chase.com.example"
+    spoof_domains:
+      - "chase-fraud-verify.test"
+      - "secure-chase-login.invalid"
+
+  - name: "Bank of America"
+    slug: "bofa"
+    topics: ["banking_alert"]
+    sms_sender_id: "BofA"
+    safe_domain: "bankofamerica.com.example"
+    spoof_domains:
+      - "bofa-alert-unlock.test"
+      - "verify-bofa-account.invalid"
+
+  - name: "IRS"
+    slug: "irs"
+    topics: ["tax_rebate"]
+    sms_sender_id: "IRSgov"
+    safe_domain: "irs.gov.example"
+    spoof_domains:
+      - "irs-refund-claim.test"
+      - "gov-irs-rebate.invalid"
+
+  - name: "ConEdison"
+    slug: "coned"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "ConEd"
+    safe_domain: "coned.com.example"
+    spoof_domains:
+      - "coned-bill-credit.test"
+      - "billing-coned-pay.invalid"
+
+  - name: "SummitCloud IT"
+    slug: "summitcloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "SummitIT"
+    safe_domain: "summitcloud.com.example"
+    spoof_domains:
+      - "summitcloud-sso-reset.test"
+      - "auth-summitcloud.invalid"
+
+  - name: "Target"
+    slug: "target"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Target"
+    safe_domain: "target.com.example"
+    spoof_domains:
+      - "target-order-cancel.test"
+      - "target-gift-reward.invalid"
+
+  - name: "PulseSocial"
+    slug: "pulsesocial"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "PulseAuth"
+    safe_domain: "pulsesocial.example.org"
+    spoof_domains:
+      - "pulsesocial-support-appeal.test"
+      - "clips-pulsesocial-view.invalid"

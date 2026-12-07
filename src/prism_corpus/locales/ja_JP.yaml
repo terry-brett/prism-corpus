@@ -1,0 +1,138 @@
+# Japanese (ja_JP) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: ja_JP
+country_calling_prefix: "+8190000000"
+phone_subscriber_digits: 2
+currency_symbol: "¥"
+
+small_amounts:
+  - "¥330"
+  - "¥440"
+  - "¥550"
+  - "¥660"
+  - "¥880"
+
+large_amounts:
+  - "¥14,800"
+  - "¥29,500"
+  - "¥54,000"
+  - "¥98,000"
+  - "¥185,000"
+
+tracking_prefixes:
+  - "JP"
+  - "YMT"
+  - "SGW"
+
+deadlines:
+  - "18:00 JST today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 17:00"
+  - "15 March"
+
+person_names:
+  - "Haruto Sato"
+  - "Yui Suzuki"
+  - "Sota Takahashi"
+  - "Hina Tanaka"
+  - "Ren Watanabe"
+  - "Aoi Ito"
+  - "Kaito Yamamoto"
+  - "Sakura Nakamura"
+
+malicious_url_paths:
+  - "/redelivery-fee-jp"
+  - "/account-auth-check"
+  - "/card-stop-verify"
+  - "/etax-kanpu-claim"
+  - "/cancel-billing-jp"
+
+safe_url_paths:
+  - "/tracking"
+  - "/mypage/status"
+  - "/statements"
+  - "/orders"
+  - "/support/inquiry"
+
+brands:
+  - name: "Japan Post"
+    slug: "japanpost"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "JapanPost"
+    safe_domain: "post.japanpost.jp.example"
+    spoof_domains:
+      - "japanpost-redelivery-fee.test"
+      - "yuupack-hold-jp.invalid"
+
+  - name: "Yamato Transport"
+    slug: "kuronekoyamato"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Yamato"
+    safe_domain: "kuronekoyamato.co.jp.example"
+    spoof_domains:
+      - "yamato-nimotsu-fee.test"
+      - "taqbin-verify-jp.invalid"
+
+  - name: "MUFG Bank"
+    slug: "mufg"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "MUFG"
+    safe_domain: "bk.mufg.jp.example"
+    spoof_domains:
+      - "mufg-direct-security.test"
+      - "verify-mufg-jp.invalid"
+
+  - name: "Rakuten Card"
+    slug: "rakutencard"
+    topics: ["banking_alert", "invoice_billing"]
+    sms_sender_id: "Rakuten"
+    safe_domain: "rakuten-card.co.jp.example"
+    spoof_domains:
+      - "rakutencard-stop-alert.test"
+      - "enavi-rakuten-check.invalid"
+
+  - name: "e-Tax NTA Japan"
+    slug: "etaxnta"
+    topics: ["tax_rebate"]
+    sms_sender_id: "eTaxNTA"
+    safe_domain: "e-tax.nta.go.jp.example"
+    spoof_domains:
+      - "etax-kanpu-refund-jp.test"
+      - "nta-taxrebate-jp.invalid"
+
+  - name: "TEPCO Energy"
+    slug: "tepco"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "TEPCO"
+    safe_domain: "tepco.co.jp.example"
+    spoof_domains:
+      - "tepco-denki-subsidy.test"
+      - "kurashi-tepco-bill.invalid"
+
+  - name: "SakuraCloud IT"
+    slug: "sakuracloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "SakuraIT"
+    safe_domain: "sakuracloud.jp.example"
+    spoof_domains:
+      - "sakuracloud-sso-expiry.test"
+      - "portal-sakuracloud.invalid"
+
+  - name: "BicCamera"
+    slug: "biccamera"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "BicCam"
+    safe_domain: "biccamera.com.example"
+    spoof_domains:
+      - "biccamera-order-check.test"
+      - "biccamera-point-gift.invalid"
+
+  - name: "KizunaSocial"
+    slug: "kizunasocial"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "KizunaID"
+    safe_domain: "kizunasocial.example.org"
+    spoof_domains:
+      - "kizunasocial-safety-jp.test"
+      - "clip-kizunasocial-login.invalid"

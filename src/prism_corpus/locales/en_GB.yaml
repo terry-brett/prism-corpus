@@ -1,0 +1,168 @@
+# UK English (en_GB) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: en_GB
+# Ofcom reserved UK TV/drama mobile range (07700 900000 - 07700 900999)
+country_calling_prefix: "+447700900"
+phone_subscriber_digits: 3
+currency_symbol: "£"
+
+small_amounts:
+  - "£1.49"
+  - "£1.99"
+  - "£2.49"
+  - "£2.99"
+  - "£3.50"
+  - "£4.99"
+
+large_amounts:
+  - "£84.50"
+  - "£149.99"
+  - "£245.50"
+  - "£389.00"
+  - "£640.25"
+  - "£1,280.00"
+  - "£2,380.50"
+
+tracking_prefixes:
+  - "RM"
+  - "GB"
+  - "DPD"
+  - "UK"
+  - "EVR"
+
+deadlines:
+  - "18:00 today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 17:00"
+  - "14 March"
+  - "28 October"
+
+person_names:
+  - "Alex Morgan"
+  - "Priya Patel"
+  - "Oliver Bennett"
+  - "Hannah Davies"
+  - "Callum Hughes"
+  - "Fatima Hussain"
+  - "Charlotte Evans"
+  - "Daniel Okafor"
+  - "Sophie Campbell"
+  - "Liam Gallagher"
+
+malicious_url_paths:
+  - "/pay-customs-fee"
+  - "/verify-security"
+  - "/account-unlock"
+  - "/claim-rebate"
+  - "/cancel-charge"
+  - "/confirm-identity"
+
+safe_url_paths:
+  - "/track"
+  - "/portal/status"
+  - "/account/statements"
+  - "/orders"
+  - "/support/tickets"
+
+brands:
+  - name: "Royal Mail"
+    slug: "royalmail"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "RoyalMail"
+    safe_domain: "royalmail.co.uk.example"
+    spoof_domains:
+      - "royalmail-redelivery-fee.test"
+      - "uk-royalmail-parcel.invalid"
+      - "mail-customs-gb.test"
+
+  - name: "DPD UK"
+    slug: "dpduk"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DPD"
+    safe_domain: "dpd.co.uk.example"
+    spoof_domains:
+      - "dpd-redelivery-uk.test"
+      - "track-dpd-fee.invalid"
+
+  - name: "Evri"
+    slug: "evri"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Evri"
+    safe_domain: "evri.com.example"
+    spoof_domains:
+      - "evri-parcel-hold.test"
+      - "myevri-shipping-fee.invalid"
+
+  - name: "Barclays"
+    slug: "barclays"
+    topics: ["banking_alert"]
+    sms_sender_id: "Barclays"
+    safe_domain: "barclays.co.uk.example"
+    spoof_domains:
+      - "barclays-security-check.test"
+      - "verify-barclays-uk.invalid"
+
+  - name: "Monzo"
+    slug: "monzo"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Monzo"
+    safe_domain: "monzo.com.example"
+    spoof_domains:
+      - "monzo-fraud-alert.test"
+      - "secure-monzo-auth.invalid"
+
+  - name: "NatWest"
+    slug: "natwest"
+    topics: ["banking_alert"]
+    sms_sender_id: "NatWest"
+    safe_domain: "natwest.com.example"
+    spoof_domains:
+      - "natwest-payment-hold.test"
+      - "auth-natwest-online.invalid"
+
+  - name: "HMRC"
+    slug: "hmrc"
+    topics: ["tax_rebate"]
+    sms_sender_id: "HMRC"
+    safe_domain: "hmrc.gov.uk.example"
+    spoof_domains:
+      - "hmrc-tax-rebate-uk.test"
+      - "gov-uk-taxrefund.invalid"
+
+  - name: "Octopus Energy"
+    slug: "octopusenergy"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "Octopus"
+    safe_domain: "octopus.energy.example"
+    spoof_domains:
+      - "octopus-bill-rebate.test"
+      - "energy-refund-claim.invalid"
+
+  - name: "Northgate Workspace"
+    slug: "northgate"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "NorthgateIT"
+    safe_domain: "northgate-cloud.co.uk.example"
+    spoof_domains:
+      - "northgate-sso-verify.test"
+      - "login-northgate-it.invalid"
+
+  - name: "Argos Direct"
+    slug: "argosdirect"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Argos"
+    safe_domain: "argos.co.uk.example"
+    spoof_domains:
+      - "argos-billing-cancel.test"
+      - "argos-uk-giveaway.invalid"
+
+  - name: "InstaConnect"
+    slug: "instaconnect"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "InstaAuth"
+    safe_domain: "instaconnect.example.org"
+    spoof_domains:
+      - "instaconnect-safety-appeal.test"
+      - "clips-instaconnect-login.invalid"
+      - "instaconnect-rewards.test"

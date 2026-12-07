@@ -1,0 +1,138 @@
+# Bengali / Bangladesh (bn_BD) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: bn_BD
+country_calling_prefix: "+8801700000"
+phone_subscriber_digits: 3
+currency_symbol: "৳"
+
+small_amounts:
+  - "৳65"
+  - "৳95"
+  - "৳120"
+  - "৳175"
+  - "৳240"
+
+large_amounts:
+  - "৳4,500"
+  - "৳11,200"
+  - "৳24,800"
+  - "৳52,000"
+  - "৳95,000"
+
+tracking_prefixes:
+  - "BD"
+  - "BDP"
+  - "PTH"
+
+deadlines:
+  - "18:00 BST today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Thursday 17:00"
+  - "30 June"
+
+person_names:
+  - "Tanvir Ahmed"
+  - "Nusrat Jahan"
+  - "Rafiqul Islam"
+  - "Farzana Rahman"
+  - "Shakib Hasan"
+  - "Tasnim Chowdhury"
+  - "Mehedi Karim"
+  - "Sadia Akter"
+
+malicious_url_paths:
+  - "/parcel-charge-bd"
+  - "/pin-verify-now"
+  - "/account-hold-check"
+  - "/tax-rebate-claim"
+  - "/cancel-bill-pay"
+
+safe_url_paths:
+  - "/track-parcel"
+  - "/account/summary"
+  - "/statements"
+  - "/orders"
+  - "/helpdesk"
+
+brands:
+  - name: "Bangladesh Post"
+    slug: "bdpost"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "BDPost"
+    safe_domain: "bdpost.gov.bd.example"
+    spoof_domains:
+      - "bdpost-customs-charge.test"
+      - "parcel-bdpost-track.invalid"
+
+  - name: "Pathao Courier"
+    slug: "pathao"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Pathao"
+    safe_domain: "pathao.com.example"
+    spoof_domains:
+      - "pathao-delivery-fee.test"
+      - "hold-pathao-bd.invalid"
+
+  - name: "bKash"
+    slug: "bkash"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "bKash"
+    safe_domain: "bkash.com.example"
+    spoof_domains:
+      - "bkash-wallet-verify.test"
+      - "alert-bkash-pin.invalid"
+
+  - name: "Dutch-Bangla Bank"
+    slug: "dbbl"
+    topics: ["banking_alert"]
+    sms_sender_id: "DBBL"
+    safe_domain: "dutchbanglabank.com.example"
+    spoof_domains:
+      - "dbbl-nexus-security.test"
+      - "verify-dbbl-bd.invalid"
+
+  - name: "NBR Tax Bangladesh"
+    slug: "nbrbd"
+    topics: ["tax_rebate"]
+    sms_sender_id: "NBRgov"
+    safe_domain: "nbr.gov.bd.example"
+    spoof_domains:
+      - "nbr-etax-refund-bd.test"
+      - "rebate-nbr-gov.invalid"
+
+  - name: "DESCO Power"
+    slug: "desco"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "DESCO"
+    safe_domain: "desco.org.bd.example"
+    spoof_domains:
+      - "desco-bill-rebate.test"
+      - "pay-desco-meter.invalid"
+
+  - name: "DhakaCloud IT"
+    slug: "dhakacloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "DhakaIT"
+    safe_domain: "dhakacloud.bd.example"
+    spoof_domains:
+      - "dhakacloud-sso-reset.test"
+      - "portal-dhakacloud.invalid"
+
+  - name: "Daraz"
+    slug: "daraz"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Daraz"
+    safe_domain: "daraz.com.bd.example"
+    spoof_domains:
+      - "daraz-order-charge.test"
+      - "daraz-voucher-win.invalid"
+
+  - name: "AddaSocial"
+    slug: "addasocial"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "AddaAuth"
+    safe_domain: "addasocial.example.org"
+    spoof_domains:
+      - "addasocial-safety-bd.test"
+      - "clip-addasocial-login.invalid"

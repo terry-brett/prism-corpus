@@ -1,0 +1,138 @@
+# Spanish (es_ES) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: es_ES
+country_calling_prefix: "+34600000"
+phone_subscriber_digits: 3
+currency_symbol: "€"
+
+small_amounts:
+  - "€1.79"
+  - "€2.49"
+  - "€2.99"
+  - "€3.60"
+  - "€4.95"
+
+large_amounts:
+  - "€120.00"
+  - "€245.80"
+  - "€410.50"
+  - "€890.00"
+  - "€1,450.00"
+
+tracking_prefixes:
+  - "ES"
+  - "COR"
+  - "SEU"
+
+deadlines:
+  - "18:00 today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 17:00"
+  - "30 June"
+
+person_names:
+  - "Lucia Fernandez"
+  - "Mateo Garcia"
+  - "Carmen Rodriguez"
+  - "Alejandro Lopez"
+  - "Sofia Martinez"
+  - "Diego Sanchez"
+  - "Elena Navarro"
+  - "Pablo Ruiz"
+
+malicious_url_paths:
+  - "/pago-aduana"
+  - "/verificar-cuenta"
+  - "/alerta-seguridad"
+  - "/reembolso-fiscal"
+  - "/cancelar-cargo"
+
+safe_url_paths:
+  - "/seguimiento"
+  - "/area-clientes"
+  - "/extractos"
+  - "/pedidos"
+  - "/soporte"
+
+brands:
+  - name: "Correos"
+    slug: "correos"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Correos"
+    safe_domain: "correos.es.example"
+    spoof_domains:
+      - "correos-envio-tasa.test"
+      - "paquete-correos-es.invalid"
+
+  - name: "SEUR"
+    slug: "seur"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "SEUR"
+    safe_domain: "seur.com.example"
+    spoof_domains:
+      - "seur-entrega-pago.test"
+      - "aviso-seur-es.invalid"
+
+  - name: "Banco Santander"
+    slug: "santander"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Santander"
+    safe_domain: "bancosantander.es.example"
+    spoof_domains:
+      - "santander-alerta-seguridad.test"
+      - "acceso-santander-es.invalid"
+
+  - name: "BBVA"
+    slug: "bbva"
+    topics: ["banking_alert"]
+    sms_sender_id: "BBVA"
+    safe_domain: "bbva.es.example"
+    spoof_domains:
+      - "bbva-verificacion-pago.test"
+      - "seguridad-bbva-es.invalid"
+
+  - name: "Agencia Tributaria"
+    slug: "aeat"
+    topics: ["tax_rebate"]
+    sms_sender_id: "AEAT"
+    safe_domain: "agenciatributaria.gob.es.example"
+    spoof_domains:
+      - "aeat-devolucion-renta.test"
+      - "hacienda-reembolso-es.invalid"
+
+  - name: "Iberdrola"
+    slug: "iberdrola"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "Iberdrola"
+    safe_domain: "iberdrola.es.example"
+    spoof_domains:
+      - "iberdrola-bono-factura.test"
+      - "recibo-iberdrola-es.invalid"
+
+  - name: "IberiaCloud IT"
+    slug: "iberiacloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "IberiaIT"
+    safe_domain: "iberiacloud.es.example"
+    spoof_domains:
+      - "iberiacloud-sso-clave.test"
+      - "portal-iberiacloud.invalid"
+
+  - name: "El Corte Ingles"
+    slug: "elcorteingles"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "ECI"
+    safe_domain: "elcorteingles.es.example"
+    spoof_domains:
+      - "eci-pedido-cargo.test"
+      - "sorteo-elcorteingles.invalid"
+
+  - name: "HolaRed"
+    slug: "holared"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "HolaAuth"
+    safe_domain: "holared.example.org"
+    spoof_domains:
+      - "holared-soporte-cuenta.test"
+      - "video-holared-acceso.invalid"

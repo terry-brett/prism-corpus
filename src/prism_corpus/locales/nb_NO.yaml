@@ -1,0 +1,154 @@
+# Norwegian Bokmål (nb_NO) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: nb_NO
+# Synthetic non-assigned Norwegian +47 8-digit mobile prefix
+country_calling_prefix: "+4740000"
+phone_subscriber_digits: 3
+currency_symbol: "kr"
+
+small_amounts:
+  - "29 kr"
+  - "39 kr"
+  - "45 kr"
+  - "49 kr"
+  - "59 kr"
+  - "75 kr"
+
+large_amounts:
+  - "890 kr"
+  - "1 450 kr"
+  - "2 790 kr"
+  - "4 320 kr"
+  - "7 850 kr"
+  - "14 600 kr"
+
+tracking_prefixes:
+  - "NO"
+  - "PB"
+  - "PND"
+  - "HJ"
+
+deadlines:
+  - "18:00 today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 16:00"
+  - "17 May"
+  - "15 November"
+
+person_names:
+  - "Ingrid Hansen"
+  - "Lars Johansen"
+  - "Sofie Olsen"
+  - "Henrik Larsen"
+  - "Nora Andersen"
+  - "Magnus Pedersen"
+  - "Emilie Nilsen"
+  - "Kristian Kristiansen"
+  - "Maja Karlsen"
+  - "Jonas Johnsen"
+
+malicious_url_paths:
+  - "/betal-tollgebyr"
+  - "/bekreft-konto"
+  - "/sikkerhet-sjekk"
+  - "/skatt-utbetaling"
+  - "/avbryt-faktura"
+
+safe_url_paths:
+  - "/sporing"
+  - "/min-side"
+  - "/oversikt"
+  - "/ordre"
+  - "/kundeservice"
+
+brands:
+  - name: "Posten Bring"
+    slug: "posten"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Posten"
+    safe_domain: "posten.no.example"
+    spoof_domains:
+      - "posten-tollgebyr-no.test"
+      - "sporing-posten-pakke.invalid"
+
+  - name: "PostNord Norge"
+    slug: "postnord"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "PostNord"
+    safe_domain: "postnord.no.example"
+    spoof_domains:
+      - "postnord-levering-gebyr.test"
+      - "pakke-postnord-no.invalid"
+
+  - name: "Helthjem"
+    slug: "helthjem"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Helthjem"
+    safe_domain: "helthjem.no.example"
+    spoof_domains:
+      - "helthjem-frakt-betaling.test"
+      - "min-helthjem-pakke.invalid"
+
+  - name: "DNB"
+    slug: "dnb"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "DNB"
+    safe_domain: "dnb.no.example"
+    spoof_domains:
+      - "dnb-sikkerhet-varsel.test"
+      - "bekreft-dnb-bankid.invalid"
+
+  - name: "Vipps"
+    slug: "vipps"
+    topics: ["banking_alert", "invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Vipps"
+    safe_domain: "vipps.no.example"
+    spoof_domains:
+      - "vipps-betaling-stopp.test"
+      - "vipps-premie-krav.invalid"
+
+  - name: "Skatteetaten"
+    slug: "skatteetaten"
+    topics: ["tax_rebate"]
+    sms_sender_id: "SkattNO"
+    safe_domain: "skatteetaten.no.example"
+    spoof_domains:
+      - "skatteetaten-refusjon-no.test"
+      - "altinn-skatt-utbetaling.invalid"
+
+  - name: "Fjordkraft"
+    slug: "fjordkraft"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "Fjordkraft"
+    safe_domain: "fjordkraft.no.example"
+    spoof_domains:
+      - "fjordkraft-stromstotte.test"
+      - "faktura-fjordkraft-no.invalid"
+
+  - name: "NordicCloud"
+    slug: "nordiccloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "NordicIT"
+    safe_domain: "nordiccloud.no.example"
+    spoof_domains:
+      - "nordiccloud-sso-passord.test"
+      - "login-nordiccloud.invalid"
+
+  - name: "Komplett"
+    slug: "komplett"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Komplett"
+    safe_domain: "komplett.no.example"
+    spoof_domains:
+      - "komplett-ordre-sjekk.test"
+      - "komplett-konkurranse.invalid"
+
+  - name: "NordicSocial"
+    slug: "nordicsocial"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "NordicAuth"
+    safe_domain: "nordicsocial.example.org"
+    spoof_domains:
+      - "nordicsocial-sikkerhet.test"
+      - "video-nordicsocial-login.invalid"

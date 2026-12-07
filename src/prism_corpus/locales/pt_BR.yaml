@@ -1,0 +1,138 @@
+# Brazilian Portuguese (pt_BR) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: pt_BR
+country_calling_prefix: "+5511900000"
+phone_subscriber_digits: 3
+currency_symbol: "R$"
+
+small_amounts:
+  - "R$ 9,90"
+  - "R$ 12,50"
+  - "R$ 14,90"
+  - "R$ 19,90"
+  - "R$ 24,50"
+
+large_amounts:
+  - "R$ 340,00"
+  - "R$ 680,50"
+  - "R$ 1.250,00"
+  - "R$ 2.490,00"
+  - "R$ 4.800,00"
+
+tracking_prefixes:
+  - "BR"
+  - "COR"
+  - "JDL"
+
+deadlines:
+  - "18:00 today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 17:00"
+  - "31 May"
+
+person_names:
+  - "Beatriz Silva"
+  - "Gabriel Santos"
+  - "Mariana Oliveira"
+  - "Rafael Souza"
+  - "Larissa Costa"
+  - "Lucas Pereira"
+  - "Juliana Almeida"
+  - "Thiago Ferreira"
+
+malicious_url_paths:
+  - "/taxa-alfandega"
+  - "/validar-acesso"
+  - "/alerta-pix"
+  - "/restituicao-irpf"
+  - "/cancelar-cobranca"
+
+safe_url_paths:
+  - "/rastreamento"
+  - "/minha-conta"
+  - "/faturas"
+  - "/pedidos"
+  - "/suporte"
+
+brands:
+  - name: "Correios"
+    slug: "correios"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Correios"
+    safe_domain: "correios.com.br.example"
+    spoof_domains:
+      - "correios-taxa-entrega.test"
+      - "rastreio-encomenda-br.invalid"
+
+  - name: "Jadlog"
+    slug: "jadlog"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Jadlog"
+    safe_domain: "jadlog.com.br.example"
+    spoof_domains:
+      - "jadlog-pacote-retido.test"
+      - "entrega-jadlog-br.invalid"
+
+  - name: "Nubank"
+    slug: "nubank"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Nubank"
+    safe_domain: "nubank.com.br.example"
+    spoof_domains:
+      - "nubank-alerta-pix.test"
+      - "seguranca-nubank-br.invalid"
+
+  - name: "Itau"
+    slug: "itau"
+    topics: ["banking_alert"]
+    sms_sender_id: "Itau"
+    safe_domain: "itau.com.br.example"
+    spoof_domains:
+      - "itau-bloqueio-cartao.test"
+      - "acesso-itau-br.invalid"
+
+  - name: "Receita Federal"
+    slug: "receitafederal"
+    topics: ["tax_rebate"]
+    sms_sender_id: "ReceitaBR"
+    safe_domain: "receita.fazenda.gov.br.example"
+    spoof_domains:
+      - "receita-restituicao-pix.test"
+      - "govbr-imposto-renda.invalid"
+
+  - name: "Enel Brasil"
+    slug: "enelbr"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "Enel"
+    safe_domain: "enel.com.br.example"
+    spoof_domains:
+      - "enel-credito-tarifa.test"
+      - "segunda-via-enel-br.invalid"
+
+  - name: "SulCloud TI"
+    slug: "sulcloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "SulCloud"
+    safe_domain: "sulcloud.com.br.example"
+    spoof_domains:
+      - "sulcloud-sso-senha.test"
+      - "portal-sulcloud-br.invalid"
+
+  - name: "Magazine Luiza"
+    slug: "magalu"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Magalu"
+    safe_domain: "magazineluiza.com.br.example"
+    spoof_domains:
+      - "magalu-fatura-compra.test"
+      - "premio-magalu-br.invalid"
+
+  - name: "RedeConecta"
+    slug: "redeconecta"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "ConectaID"
+    safe_domain: "redeconecta.example.org"
+    spoof_domains:
+      - "redeconecta-suporte-conta.test"
+      - "video-redeconecta-login.invalid"

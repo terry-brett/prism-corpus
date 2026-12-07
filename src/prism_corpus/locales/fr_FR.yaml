@@ -1,0 +1,138 @@
+# French (fr_FR) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: fr_FR
+country_calling_prefix: "+33600000"
+phone_subscriber_digits: 3
+currency_symbol: "€"
+
+small_amounts:
+  - "€1.95"
+  - "€2.50"
+  - "€2.99"
+  - "€3.80"
+  - "€4.90"
+
+large_amounts:
+  - "€135.00"
+  - "€260.40"
+  - "€490.00"
+  - "€920.00"
+  - "€1,580.00"
+
+tracking_prefixes:
+  - "FR"
+  - "LP"
+  - "CHR"
+
+deadlines:
+  - "18:00 today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 17:30"
+  - "20 May"
+
+person_names:
+  - "Camille Moreau"
+  - "Lucas Bernard"
+  - "Chloe Laurent"
+  - "Hugo Lefebvre"
+  - "Manon Dubois"
+  - "Antoine Mercier"
+  - "Ines Girard"
+  - "Theo Bonnet"
+
+malicious_url_paths:
+  - "/frais-livraison"
+  - "/verifier-acces"
+  - "/alerte-carte"
+  - "/remboursement-impots"
+  - "/annuler-facture"
+
+safe_url_paths:
+  - "/suivi"
+  - "/espace-client"
+  - "/releves"
+  - "/commandes"
+  - "/assistance"
+
+brands:
+  - name: "La Poste"
+    slug: "laposte"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "LaPoste"
+    safe_domain: "laposte.fr.example"
+    spoof_domains:
+      - "laposte-colis-frais.test"
+      - "suivi-colissimo-fr.invalid"
+
+  - name: "Chronopost"
+    slug: "chronopost"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Chronopost"
+    safe_domain: "chronopost.fr.example"
+    spoof_domains:
+      - "chronopost-douane-fr.test"
+      - "relivraison-chronopost.invalid"
+
+  - name: "BNP Paribas"
+    slug: "bnpparibas"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "BNPParibas"
+    safe_domain: "mabanque.bnpparibas.example"
+    spoof_domains:
+      - "bnpparibas-securite-fr.test"
+      - "alerte-bnp-verif.invalid"
+
+  - name: "Credit Agricole"
+    slug: "creditagricole"
+    topics: ["banking_alert"]
+    sms_sender_id: "CAgricole"
+    safe_domain: "credit-agricole.fr.example"
+    spoof_domains:
+      - "ca-paiement-blocage.test"
+      - "securite-ca-fr.invalid"
+
+  - name: "DGFiP Impots"
+    slug: "impotsgouv"
+    topics: ["tax_rebate"]
+    sms_sender_id: "ImpotsGouv"
+    safe_domain: "impots.gouv.fr.example"
+    spoof_domains:
+      - "impots-gouv-remboursement.test"
+      - "dgfip-avoir-fr.invalid"
+
+  - name: "EDF"
+    slug: "edf"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "EDF"
+    safe_domain: "edf.fr.example"
+    spoof_domains:
+      - "edf-prime-energie.test"
+      - "facture-edf-client.invalid"
+
+  - name: "HexagoneCloud"
+    slug: "hexagonecloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "HexaIT"
+    safe_domain: "hexagonecloud.fr.example"
+    spoof_domains:
+      - "hexagonecloud-sso-mdp.test"
+      - "portail-hexagonecloud.invalid"
+
+  - name: "Fnac"
+    slug: "fnac"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Fnac"
+    safe_domain: "fnac.com.example"
+    spoof_domains:
+      - "fnac-facture-litige.test"
+      - "concours-fnac-cadeau.invalid"
+
+  - name: "ReseauAzur"
+    slug: "reseauazur"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "AzurAuth"
+    safe_domain: "reseauazur.example.org"
+    spoof_domains:
+      - "reseauazur-support-securite.test"
+      - "photo-reseauazur-connexion.invalid"

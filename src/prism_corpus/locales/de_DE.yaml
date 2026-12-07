@@ -1,0 +1,139 @@
+# German (de_DE) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: de_DE
+country_calling_prefix: "+491500000"
+phone_subscriber_digits: 3
+currency_symbol: "€"
+
+small_amounts:
+  - "€1.99"
+  - "€2.49"
+  - "€2.99"
+  - "€3.90"
+  - "€4.99"
+
+large_amounts:
+  - "€119.00"
+  - "€279.50"
+  - "€540.00"
+  - "€980.00"
+  - "€1,690.00"
+
+tracking_prefixes:
+  - "DE"
+  - "DHL"
+  - "DPD"
+  - "HRM"
+
+deadlines:
+  - "18:00 today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 16:00"
+  - "31 July"
+
+person_names:
+  - "Lukas Meyer"
+  - "Hannah Weber"
+  - "Leon Wagner"
+  - "Mia Becker"
+  - "Jonas Hoffmann"
+  - "Lena Schaefer"
+  - "Felix Koch"
+  - "Clara Richter"
+
+malicious_url_paths:
+  - "/zollgebuehr-zahlen"
+  - "/konto-pruefen"
+  - "/sicherheit-freigabe"
+  - "/steuer-erstattung"
+  - "/rechnung-storno"
+
+safe_url_paths:
+  - "/sendungsverfolgung"
+  - "/kundenportal"
+  - "/kontoauszug"
+  - "/bestellungen"
+  - "/hilfe"
+
+brands:
+  - name: "DHL Paket"
+    slug: "dhl"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DHL"
+    safe_domain: "dhl.de.example"
+    spoof_domains:
+      - "dhl-paket-zollgebuehr.test"
+      - "lieferung-dhl-de.invalid"
+
+  - name: "Deutsche Post"
+    slug: "deutschepost"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DtPost"
+    safe_domain: "deutschepost.de.example"
+    spoof_domains:
+      - "deutschepost-nachnahme.test"
+      - "sendung-dtpost-de.invalid"
+
+  - name: "Sparkasse"
+    slug: "sparkasse"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Sparkasse"
+    safe_domain: "sparkasse.de.example"
+    spoof_domains:
+      - "sparkasse-pushtan-pruefung.test"
+      - "sicherheit-sparkasse-de.invalid"
+
+  - name: "Deutsche Bank"
+    slug: "deutschebank"
+    topics: ["banking_alert"]
+    sms_sender_id: "DtBank"
+    safe_domain: "deutsche-bank.de.example"
+    spoof_domains:
+      - "deutschebank-konto-schutz.test"
+      - "freigabe-dtbank-de.invalid"
+
+  - name: "ELSTER Finanzamt"
+    slug: "elster"
+    topics: ["tax_rebate"]
+    sms_sender_id: "ELSTER"
+    safe_domain: "elster.de.example"
+    spoof_domains:
+      - "elster-steuer-rueckerstattung.test"
+      - "finanzamt-auszahlung-de.invalid"
+
+  - name: "E.ON Energie"
+    slug: "eon"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "EON"
+    safe_domain: "eon.de.example"
+    spoof_domains:
+      - "eon-strompreis-bonus.test"
+      - "abrechnung-eon-de.invalid"
+
+  - name: "RheinCloud IT"
+    slug: "rheincloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "RheinIT"
+    safe_domain: "rheincloud.de.example"
+    spoof_domains:
+      - "rheincloud-sso-ablauf.test"
+      - "login-rheincloud-de.invalid"
+
+  - name: "Otto"
+    slug: "otto"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "OTTO"
+    safe_domain: "otto.de.example"
+    spoof_domains:
+      - "otto-rechnung-pruefen.test"
+      - "otto-gewinnspiel-de.invalid"
+
+  - name: "TreffNetz"
+    slug: "treffnetz"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "TreffAuth"
+    safe_domain: "treffnetz.example.org"
+    spoof_domains:
+      - "treffnetz-konto-warnung.test"
+      - "clip-treffnetz-login.invalid"

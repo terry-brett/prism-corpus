@@ -1,0 +1,139 @@
+# Mandarin Chinese / Mainland China (zh_CN) procedural locale metadata profile (100% RFC 2606 safe)
+locale_code: zh_CN
+country_calling_prefix: "+8613000000"
+phone_subscriber_digits: 3
+currency_symbol: "¥"
+
+small_amounts:
+  - "¥8.00"
+  - "¥12.00"
+  - "¥15.50"
+  - "¥19.90"
+  - "¥25.00"
+
+large_amounts:
+  - "¥580.00"
+  - "¥1,260.00"
+  - "¥2,880.00"
+  - "¥5,400.00"
+  - "¥9,600.00"
+
+tracking_prefixes:
+  - "SF"
+  - "CN"
+  - "EMS"
+  - "YT"
+
+deadlines:
+  - "18:00 today"
+  - "23:59 tonight"
+  - "within 24 hours"
+  - "within 48 hours"
+  - "Friday 17:00"
+  - "30 June"
+
+person_names:
+  - "Wei Zhang"
+  - "Fang Wang"
+  - "Jian Li"
+  - "Min Liu"
+  - "Hao Chen"
+  - "Jing Yang"
+  - "Lei Zhao"
+  - "Xinyi Huang"
+
+malicious_url_paths:
+  - "/kuaidi-fee"
+  - "/verify-zhanghu"
+  - "/anquan-check"
+  - "/tuishui-claim"
+  - "/bill-cancel"
+
+safe_url_paths:
+  - "/chaxun"
+  - "/account/overview"
+  - "/zhangdan"
+  - "/dingdan"
+  - "/kefu"
+
+brands:
+  - name: "SF Express"
+    slug: "sfexpress"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "SFExpress"
+    safe_domain: "sf-express.com.example"
+    spoof_domains:
+      - "sfexpress-customs-cn.test"
+      - "track-sf-kuaidi.invalid"
+
+  - name: "China Post EMS"
+    slug: "chinapost"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "ChinaPost"
+    safe_domain: "ems.com.cn.example"
+    spoof_domains:
+      - "chinapost-ems-fee.test"
+      - "ems-parcel-hold-cn.invalid"
+
+  - name: "ICBC"
+    slug: "icbc"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "ICBC"
+    safe_domain: "icbc.com.cn.example"
+    spoof_domains:
+      - "icbc-security-verify.test"
+      - "auth-icbc-cn.invalid"
+
+  - name: "Alipay"
+    slug: "alipay"
+    topics: ["banking_alert", "invoice_billing"]
+    sms_sender_id: "Alipay"
+    safe_domain: "alipay.com.example"
+    spoof_domains:
+      - "alipay-payment-freeze.test"
+      - "verify-alipay-pay.invalid"
+
+  - name: "China Tax STA"
+    slug: "chinatax"
+    topics: ["tax_rebate"]
+    sms_sender_id: "ChinaTax"
+    safe_domain: "chinatax.gov.cn.example"
+    spoof_domains:
+      - "chinatax-tuishui-refund.test"
+      - "gov-cn-taxrebate.invalid"
+
+  - name: "State Grid Energy"
+    slug: "stategrid"
+    topics: ["tax_rebate", "invoice_billing"]
+    sms_sender_id: "StateGrid"
+    safe_domain: "sgcc.com.cn.example"
+    spoof_domains:
+      - "stategrid-power-rebate.test"
+      - "bill-sgcc-cn.invalid"
+
+  - name: "HuaxiaCloud IT"
+    slug: "huaxiacloud"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "HuaxiaIT"
+    safe_domain: "huaxiacloud.cn.example"
+    spoof_domains:
+      - "huaxiacloud-sso-reset.test"
+      - "login-huaxiacloud.invalid"
+
+  - name: "JD Mall"
+    slug: "jdmall"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "JDMall"
+    safe_domain: "jd.com.example"
+    spoof_domains:
+      - "jd-order-dispute.test"
+      - "jd-lucky-reward.invalid"
+
+  - name: "WeLinkSocial"
+    slug: "welinksocial"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "WeLinkID"
+    safe_domain: "welinksocial.example.org"
+    spoof_domains:
+      - "welinksocial-appeal-cn.test"
+      - "video-welinksocial-view.invalid"
