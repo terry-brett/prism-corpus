@@ -5,31 +5,54 @@ phone_subscriber_digits: 3
 currency_symbol: "৳"
 
 small_amounts:
+  - "৳45"
   - "৳65"
+  - "৳80"
   - "৳95"
   - "৳120"
+  - "৳145"
   - "৳175"
+  - "৳195"
   - "৳240"
+  - "৳290"
+  - "৳350"
+  - "৳420"
 
 large_amounts:
+  - "৳2,850"
   - "৳4,500"
+  - "৳7,900"
   - "৳11,200"
+  - "৳16,500"
   - "৳24,800"
+  - "৳38,400"
   - "৳52,000"
+  - "৳74,500"
   - "৳95,000"
+  - "৳1,35,000"
+  - "৳1,90,000"
 
 tracking_prefixes:
   - "BD"
   - "BDP"
   - "PTH"
+  - "RDX"
+  - "STD"
 
 deadlines:
   - "18:00 BST today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Thursday 17:00"
+  - "Sunday 10:00"
+  - "31 March"
   - "30 June"
+  - "30 September"
+  - "30 November"
 
 person_names:
   - "Tanvir Ahmed"
@@ -40,20 +63,42 @@ person_names:
   - "Tasnim Chowdhury"
   - "Mehedi Karim"
   - "Sadia Akter"
+  - "Mahmudul Alam"
+  - "Sumaiya Khatun"
+  - "Imran Hossain"
+  - "Maliha Siddiqui"
+  - "Arifur Bhuiyan"
+  - "Jannatul Ferdous"
+  - "Tariqul Talukder"
+  - "Samira Kabir"
+  - "Nayeem Uddin"
+  - "Raisa Sikder"
 
 malicious_url_paths:
   - "/parcel-charge-bd"
+  - "/courier/redelivery-fee"
   - "/pin-verify-now"
   - "/account-hold-check"
+  - "/wallet/reactivate-kyc"
   - "/tax-rebate-claim"
+  - "/etax/bank-refund"
   - "/cancel-bill-pay"
+  - "/billing/dispute-debit"
+  - "/sso/password-reset"
+  - "/appeal/profile-lock"
+  - "/rewards/eid-voucher"
+  - "/media/tagged-clip"
 
 safe_url_paths:
   - "/track-parcel"
+  - "/shipments/status"
   - "/account/summary"
   - "/statements"
   - "/orders"
+  - "/receipts"
   - "/helpdesk"
+  - "/security/tips"
+  - "/portal/maintenance"
 
 brands:
   - name: "Bangladesh Post"
@@ -64,6 +109,7 @@ brands:
     spoof_domains:
       - "bdpost-customs-charge.test"
       - "parcel-bdpost-track.invalid"
+      - "dak-redelivery-bd.test"
 
   - name: "Pathao Courier"
     slug: "pathao"
@@ -74,6 +120,15 @@ brands:
       - "pathao-delivery-fee.test"
       - "hold-pathao-bd.invalid"
 
+  - name: "RedX"
+    slug: "redxbd"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "RedX"
+    safe_domain: "redx.com.bd.example"
+    spoof_domains:
+      - "redx-parcel-release-bd.test"
+      - "track-redx-fee.invalid"
+
   - name: "bKash"
     slug: "bkash"
     topics: ["banking_alert", "mfa_verification"]
@@ -82,6 +137,16 @@ brands:
     spoof_domains:
       - "bkash-wallet-verify.test"
       - "alert-bkash-pin.invalid"
+      - "kyc-bkash-update.test"
+
+  - name: "Nagad"
+    slug: "nagad"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Nagad"
+    safe_domain: "nagad.com.bd.example"
+    spoof_domains:
+      - "nagad-account-hold.test"
+      - "verify-nagad-bd.invalid"
 
   - name: "Dutch-Bangla Bank"
     slug: "dbbl"
@@ -91,6 +156,15 @@ brands:
     spoof_domains:
       - "dbbl-nexus-security.test"
       - "verify-dbbl-bd.invalid"
+
+  - name: "BRAC Bank"
+    slug: "bracbank"
+    topics: ["banking_alert"]
+    sms_sender_id: "BRACBank"
+    safe_domain: "bracbank.com.example"
+    spoof_domains:
+      - "asthabanking-brac-alert.test"
+      - "card-verify-brac.invalid"
 
   - name: "NBR Tax Bangladesh"
     slug: "nbrbd"
@@ -110,29 +184,47 @@ brands:
       - "desco-bill-rebate.test"
       - "pay-desco-meter.invalid"
 
-  - name: "DhakaCloud IT"
-    slug: "dhakacloud"
-    topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "DhakaIT"
-    safe_domain: "dhakacloud.bd.example"
+  - name: "Grameenphone"
+    slug: "grameenphone"
+    topics: ["invoice_billing", "mfa_verification"]
+    sms_sender_id: "GP"
+    safe_domain: "grameenphone.com.example"
     spoof_domains:
-      - "dhakacloud-sso-reset.test"
-      - "portal-dhakacloud.invalid"
+      - "mygp-sim-verify-bd.test"
+      - "billing-gp-suspend.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoftbd"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
+    spoof_domains:
+      - "microsoft365-sso-bd.test"
+      - "office-verify-bd.invalid"
 
   - name: "Daraz"
     slug: "daraz"
-    topics: ["invoice_billing", "prize_giveaway"]
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
     sms_sender_id: "Daraz"
     safe_domain: "daraz.com.bd.example"
     spoof_domains:
       - "daraz-order-charge.test"
       - "daraz-voucher-win.invalid"
 
-  - name: "AddaSocial"
-    slug: "addasocial"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "AddaAuth"
-    safe_domain: "addasocial.example.org"
+  - name: "Netflix"
+    slug: "netflixbd"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
     spoof_domains:
-      - "addasocial-safety-bd.test"
-      - "clip-addasocial-login.invalid"
+      - "netflix-card-retry-bd.test"
+      - "account-netflix-bd.invalid"
+
+  - name: "Facebook"
+    slug: "facebookbd"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "MetaAuth"
+    safe_domain: "facebook.com.example"
+    spoof_domains:
+      - "meta-profile-appeal-bd.test"
+      - "fb-tagged-video-bd.invalid"

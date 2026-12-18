@@ -5,32 +5,55 @@ phone_subscriber_digits: 3
 currency_symbol: "€"
 
 small_amounts:
+  - "€1.49"
   - "€1.99"
+  - "€2.29"
   - "€2.49"
+  - "€2.79"
   - "€2.99"
+  - "€3.49"
   - "€3.90"
+  - "€4.49"
   - "€4.99"
+  - "€5.99"
+  - "€6.90"
 
 large_amounts:
+  - "€89.90"
   - "€119.00"
+  - "€189.50"
   - "€279.50"
+  - "€395.00"
   - "€540.00"
+  - "€760.00"
   - "€980.00"
+  - "€1,340.00"
   - "€1,690.00"
+  - "€2,480.00"
+  - "€3,650.00"
 
 tracking_prefixes:
   - "DE"
   - "DHL"
   - "DPD"
   - "HRM"
+  - "GLS"
+  - "UPS"
 
 deadlines:
-  - "18:00 today"
+  - "18:00 CET today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 16:00"
+  - "Monday 09:00"
+  - "15 May"
   - "31 July"
+  - "30 September"
+  - "15 December"
 
 person_names:
   - "Lukas Meyer"
@@ -41,20 +64,44 @@ person_names:
   - "Lena Schaefer"
   - "Felix Koch"
   - "Clara Richter"
+  - "Maximilian Bauer"
+  - "Sophie Klein"
+  - "Paul Wolf"
+  - "Marie Schroeder"
+  - "Tim Neumann"
+  - "Laura Schwarz"
+  - "David Zimmermann"
+  - "Julia Braun"
+  - "Niklas Hofmann"
+  - "Anna Hartmann"
+  - "Moritz Krueger"
+  - "Johanna Lange"
 
 malicious_url_paths:
   - "/zollgebuehr-zahlen"
+  - "/paket/nachnahme-offen"
   - "/konto-pruefen"
   - "/sicherheit-freigabe"
+  - "/pushtan/geraet-bestaetigen"
   - "/steuer-erstattung"
+  - "/elster/auszahlung-konto"
   - "/rechnung-storno"
+  - "/zahlung/abbuchung-stoppen"
+  - "/sso/passwort-ablauf"
+  - "/konto/sperrung-aufheben"
+  - "/gewinnspiel/gutschein-abrufen"
+  - "/media/privates-video"
 
 safe_url_paths:
   - "/sendungsverfolgung"
+  - "/paket/status"
   - "/kundenportal"
   - "/kontoauszug"
   - "/bestellungen"
+  - "/rechnungen"
   - "/hilfe"
+  - "/sicherheit/hinweise"
+  - "/wartung/status"
 
 brands:
   - name: "DHL Paket"
@@ -65,6 +112,7 @@ brands:
     spoof_domains:
       - "dhl-paket-zollgebuehr.test"
       - "lieferung-dhl-de.invalid"
+      - "empfang-dhl-paket.test"
 
   - name: "Deutsche Post"
     slug: "deutschepost"
@@ -75,6 +123,15 @@ brands:
       - "deutschepost-nachnahme.test"
       - "sendung-dtpost-de.invalid"
 
+  - name: "Hermes"
+    slug: "hermesde"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Hermes"
+    safe_domain: "myhermes.de.example"
+    spoof_domains:
+      - "hermes-zustellung-gebuehr.test"
+      - "paket-myhermes-de.invalid"
+
   - name: "Sparkasse"
     slug: "sparkasse"
     topics: ["banking_alert", "mfa_verification"]
@@ -83,15 +140,43 @@ brands:
     spoof_domains:
       - "sparkasse-pushtan-pruefung.test"
       - "sicherheit-sparkasse-de.invalid"
+      - "s-id-check-sparkasse.test"
 
   - name: "Deutsche Bank"
     slug: "deutschebank"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "mfa_verification"]
     sms_sender_id: "DtBank"
     safe_domain: "deutsche-bank.de.example"
     spoof_domains:
       - "deutschebank-konto-schutz.test"
-      - "freigabe-dtbank-de.invalid"
+      - "phototan-dtbank-de.invalid"
+
+  - name: "DKB"
+    slug: "dkb"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "DKB"
+    safe_domain: "dkb.de.example"
+    spoof_domains:
+      - "dkb-tan2go-freigabe.test"
+      - "banking-dkb-schutz.invalid"
+
+  - name: "Volksbank Raiffeisenbank"
+    slug: "vrbank"
+    topics: ["banking_alert"]
+    sms_sender_id: "VRBank"
+    safe_domain: "vr.de.example"
+    spoof_domains:
+      - "vr-securego-update.test"
+      - "volksbank-freigabe-de.invalid"
+
+  - name: "PayPal"
+    slug: "paypalde"
+    topics: ["banking_alert", "invoice_billing"]
+    sms_sender_id: "PayPal"
+    safe_domain: "paypal.de.example"
+    spoof_domains:
+      - "paypal-lastschrift-stopp.test"
+      - "sicherheit-paypal-de.invalid"
 
   - name: "ELSTER Finanzamt"
     slug: "elster"
@@ -111,14 +196,23 @@ brands:
       - "eon-strompreis-bonus.test"
       - "abrechnung-eon-de.invalid"
 
-  - name: "RheinCloud IT"
-    slug: "rheincloud"
-    topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "RheinIT"
-    safe_domain: "rheincloud.de.example"
+  - name: "Telekom"
+    slug: "telekomde"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Telekom"
+    safe_domain: "telekom.de.example"
     spoof_domains:
-      - "rheincloud-sso-ablauf.test"
-      - "login-rheincloud-de.invalid"
+      - "telekom-rechnung-mahnung.test"
+      - "kundencenter-telekom-login.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoftde"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
+    spoof_domains:
+      - "microsoft365-zugang-de.test"
+      - "office-kennwort-pruefung.invalid"
 
   - name: "Otto"
     slug: "otto"
@@ -129,11 +223,29 @@ brands:
       - "otto-rechnung-pruefen.test"
       - "otto-gewinnspiel-de.invalid"
 
-  - name: "TreffNetz"
-    slug: "treffnetz"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "TreffAuth"
-    safe_domain: "treffnetz.example.org"
+  - name: "Amazon"
+    slug: "amazonde"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "Amazon"
+    safe_domain: "amazon.de.example"
     spoof_domains:
-      - "treffnetz-konto-warnung.test"
-      - "clip-treffnetz-login.invalid"
+      - "amazon-bestellung-storno.test"
+      - "prime-gutschein-de.invalid"
+
+  - name: "Netflix"
+    slug: "netflixde"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
+    spoof_domains:
+      - "netflix-abbuchung-fehler.test"
+      - "konto-netflix-de.invalid"
+
+  - name: "Instagram"
+    slug: "instagramde"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
+    spoof_domains:
+      - "instagram-konto-hilfe-de.test"
+      - "reels-ig-markiert-de.invalid"

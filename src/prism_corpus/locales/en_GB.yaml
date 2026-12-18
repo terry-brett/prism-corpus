@@ -6,21 +6,41 @@ phone_subscriber_digits: 3
 currency_symbol: "£"
 
 small_amounts:
+  - "£1.29"
+  - "£1.45"
   - "£1.49"
+  - "£1.75"
   - "£1.99"
+  - "£2.19"
   - "£2.49"
+  - "£2.65"
+  - "£2.85"
   - "£2.99"
-  - "£3.50"
-  - "£4.99"
+  - "£3.20"
+  - "£3.49"
+  - "£3.99"
+  - "£4.50"
+  - "£4.95"
+  - "£5.49"
 
 large_amounts:
-  - "£84.50"
+  - "£48.99"
+  - "£74.50"
+  - "£89.00"
+  - "£119.99"
   - "£149.99"
+  - "£184.20"
   - "£245.50"
+  - "£312.80"
   - "£389.00"
+  - "£475.00"
   - "£640.25"
+  - "£829.90"
+  - "£1,145.00"
   - "£1,280.00"
-  - "£2,380.50"
+  - "£1,850.75"
+  - "£2,382.58"
+  - "£3,420.00"
 
 tracking_prefixes:
   - "RM"
@@ -28,15 +48,30 @@ tracking_prefixes:
   - "DPD"
   - "UK"
   - "EVR"
+  - "PF"
+  - "DHL"
+  - "YDL"
 
 deadlines:
+  - "17:00 GMT today"
   - "18:00 today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "midnight tonight"
+  - "within 2 hours"
+  - "within 6 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 17:00"
+  - "Monday 09:00"
+  - "Thursday 16:30"
   - "14 March"
+  - "29 April"
+  - "18 July"
+  - "12 September"
   - "28 October"
+  - "16 December"
 
 person_names:
   - "Alex Morgan"
@@ -49,21 +84,54 @@ person_names:
   - "Daniel Okafor"
   - "Sophie Campbell"
   - "Liam Gallagher"
+  - "Amelia Clarke"
+  - "George Wright"
+  - "Zainab Malik"
+  - "Jack Robinson"
+  - "Emily Walker"
+  - "Thomas Green"
+  - "Grace Hall"
+  - "Rory MacLeod"
+  - "Niamh Murphy"
+  - "Freya Mitchell"
+  - "Samuel Turner"
+  - "Aisha Begum"
+  - "Harry Wood"
+  - "Chloe Cooper"
+  - "Benjamin Ward"
+  - "Megan Roberts"
 
 malicious_url_paths:
   - "/pay-customs-fee"
+  - "/redelivery/settle-fee"
   - "/verify-security"
   - "/account-unlock"
+  - "/auth/session-review"
   - "/claim-rebate"
+  - "/tax-refund/submit-details"
   - "/cancel-charge"
+  - "/billing/dispute-payment"
   - "/confirm-identity"
+  - "/sso/reverify-credentials"
+  - "/safety/appeal-suspension"
+  - "/rewards/claim-voucher"
+  - "/media/private-tagged-clip"
+  - "/device/unauthorised-login"
+  - "/secure/card-verification"
 
 safe_url_paths:
   - "/track"
+  - "/delivery/status"
   - "/portal/status"
   - "/account/statements"
+  - "/account/direct-debits"
   - "/orders"
+  - "/orders/history"
   - "/support/tickets"
+  - "/help/security-tips"
+  - "/intranet/maintenance"
+  - "/community/events"
+  - "/settings/privacy"
 
 brands:
   - name: "Royal Mail"
@@ -75,6 +143,7 @@ brands:
       - "royalmail-redelivery-fee.test"
       - "uk-royalmail-parcel.invalid"
       - "mail-customs-gb.test"
+      - "royalmail-depot-hold.invalid"
 
   - name: "DPD UK"
     slug: "dpduk"
@@ -84,6 +153,7 @@ brands:
     spoof_domains:
       - "dpd-redelivery-uk.test"
       - "track-dpd-fee.invalid"
+      - "my-dpd-slot-pay.test"
 
   - name: "Evri"
     slug: "evri"
@@ -93,15 +163,66 @@ brands:
     spoof_domains:
       - "evri-parcel-hold.test"
       - "myevri-shipping-fee.invalid"
+      - "evri-courier-uk.test"
+
+  - name: "DHL"
+    slug: "dhl"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DHL"
+    safe_domain: "dhl.co.uk.example"
+    spoof_domains:
+      - "dhl-uk-customs-duty.test"
+      - "express-dhl-fee.invalid"
+      - "dhl-parcel-release.test"
 
   - name: "Barclays"
     slug: "barclays"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "mfa_verification"]
     sms_sender_id: "Barclays"
     safe_domain: "barclays.co.uk.example"
     spoof_domains:
       - "barclays-security-check.test"
       - "verify-barclays-uk.invalid"
+      - "barclays-card-protect.test"
+
+  - name: "HSBC"
+    slug: "hsbc"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "HSBC"
+    safe_domain: "hsbc.co.uk.example"
+    spoof_domains:
+      - "hsbc-uk-fraud-review.test"
+      - "securekey-hsbc-verify.invalid"
+      - "hsbc-payment-alert.test"
+
+  - name: "Santander UK"
+    slug: "santanderuk"
+    topics: ["banking_alert"]
+    sms_sender_id: "Santander"
+    safe_domain: "santander.co.uk.example"
+    spoof_domains:
+      - "santander-uk-unlock.test"
+      - "alerts-santander-online.invalid"
+      - "santander-payee-check.test"
+
+  - name: "NatWest"
+    slug: "natwest"
+    topics: ["banking_alert"]
+    sms_sender_id: "NatWest"
+    safe_domain: "natwest.com.example"
+    spoof_domains:
+      - "natwest-payment-hold.test"
+      - "auth-natwest-online.invalid"
+      - "natwest-fraud-team.test"
+
+  - name: "TSB"
+    slug: "tsb"
+    topics: ["banking_alert"]
+    sms_sender_id: "TSB"
+    safe_domain: "tsb.co.uk.example"
+    spoof_domains:
+      - "tsb-account-guard.test"
+      - "verify-tsb-mobile.invalid"
 
   - name: "Monzo"
     slug: "monzo"
@@ -112,14 +233,15 @@ brands:
       - "monzo-fraud-alert.test"
       - "secure-monzo-auth.invalid"
 
-  - name: "NatWest"
-    slug: "natwest"
-    topics: ["banking_alert"]
-    sms_sender_id: "NatWest"
-    safe_domain: "natwest.com.example"
+  - name: "PayPal"
+    slug: "paypal"
+    topics: ["banking_alert", "invoice_billing", "mfa_verification"]
+    sms_sender_id: "PayPal"
+    safe_domain: "paypal.co.uk.example"
     spoof_domains:
-      - "natwest-payment-hold.test"
-      - "auth-natwest-online.invalid"
+      - "paypal-appsecurity-uk.test"
+      - "dispute-paypal-charge.invalid"
+      - "paypal-wallet-review.test"
 
   - name: "HMRC"
     slug: "hmrc"
@@ -129,6 +251,7 @@ brands:
     spoof_domains:
       - "hmrc-tax-rebate-uk.test"
       - "gov-uk-taxrefund.invalid"
+      - "self-assessment-hmrc.test"
 
   - name: "Octopus Energy"
     slug: "octopusenergy"
@@ -139,30 +262,77 @@ brands:
       - "octopus-bill-rebate.test"
       - "energy-refund-claim.invalid"
 
-  - name: "Northgate Workspace"
-    slug: "northgate"
+  - name: "British Telecom"
+    slug: "bt"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "BT"
+    safe_domain: "bt.com.example"
+    spoof_domains:
+      - "bt-billing-overdue-uk.test"
+      - "mybt-mail-verify.invalid"
+
+  - name: "O2"
+    slug: "o2uk"
+    topics: ["invoice_billing", "mfa_verification"]
+    sms_sender_id: "O2UK"
+    safe_domain: "o2.co.uk.example"
+    spoof_domains:
+      - "o2-sim-terms-update.test"
+      - "myo2-billing-hold.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoft"
     topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "NorthgateIT"
-    safe_domain: "northgate-cloud.co.uk.example"
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
     spoof_domains:
-      - "northgate-sso-verify.test"
-      - "login-northgate-it.invalid"
+      - "microsoft365-sso-uk.test"
+      - "login-office-reverify.invalid"
+      - "entra-password-reset.test"
 
-  - name: "Argos Direct"
-    slug: "argosdirect"
-    topics: ["invoice_billing", "prize_giveaway"]
-    sms_sender_id: "Argos"
-    safe_domain: "argos.co.uk.example"
+  - name: "DocuSign"
+    slug: "docusign"
+    topics: ["credential_expiry", "invoice_billing"]
+    sms_sender_id: "DocuSign"
+    safe_domain: "docusign.com.example"
     spoof_domains:
-      - "argos-billing-cancel.test"
-      - "argos-uk-giveaway.invalid"
+      - "docusign-envelope-view.test"
+      - "review-docusign-uk.invalid"
 
-  - name: "InstaConnect"
-    slug: "instaconnect"
+  - name: "Amazon"
+    slug: "amazonuk"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "Amazon"
+    safe_domain: "amazon.co.uk.example"
+    spoof_domains:
+      - "amazon-uk-order-cancel.test"
+      - "prime-billing-refund.invalid"
+      - "amazon-reward-draw.test"
+
+  - name: "Netflix"
+    slug: "netflix"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
+    spoof_domains:
+      - "netflix-payment-declined.test"
+      - "renew-netflix-uk.invalid"
+
+  - name: "Instagram"
+    slug: "instagram"
     topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "InstaAuth"
-    safe_domain: "instaconnect.example.org"
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
     spoof_domains:
-      - "instaconnect-safety-appeal.test"
-      - "clips-instaconnect-login.invalid"
-      - "instaconnect-rewards.test"
+      - "instagram-copyright-help.test"
+      - "reels-instagram-login.invalid"
+      - "ig-creator-giveaway.test"
+
+  - name: "Facebook"
+    slug: "facebook"
+    topics: ["social_curiosity_lure", "account_verification", "prize_giveaway"]
+    sms_sender_id: "MetaAuth"
+    safe_domain: "facebook.com.example"
+    spoof_domains:
+      - "meta-page-policy-appeal.test"
+      - "fb-tagged-video-view.invalid"

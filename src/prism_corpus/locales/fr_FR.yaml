@@ -5,31 +5,55 @@ phone_subscriber_digits: 3
 currency_symbol: "€"
 
 small_amounts:
+  - "€1.49"
   - "€1.95"
+  - "€2.20"
   - "€2.50"
+  - "€2.80"
   - "€2.99"
+  - "€3.45"
   - "€3.80"
+  - "€4.25"
   - "€4.90"
+  - "€5.90"
+  - "€6.50"
 
 large_amounts:
+  - "€89.00"
   - "€135.00"
+  - "€198.50"
   - "€260.40"
+  - "€375.00"
   - "€490.00"
+  - "€680.00"
   - "€920.00"
+  - "€1,290.00"
   - "€1,580.00"
+  - "€2,340.00"
+  - "€3,490.00"
 
 tracking_prefixes:
   - "FR"
   - "LP"
   - "CHR"
+  - "COL"
+  - "DPD"
+  - "MR"
 
 deadlines:
-  - "18:00 today"
+  - "18:00 CET today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 17:30"
+  - "Monday 09:00"
+  - "18 April"
   - "20 May"
+  - "15 September"
+  - "30 November"
 
 person_names:
   - "Camille Moreau"
@@ -40,20 +64,44 @@ person_names:
   - "Antoine Mercier"
   - "Ines Girard"
   - "Theo Bonnet"
+  - "Lea Fournier"
+  - "Maxime Rousseau"
+  - "Sarah Blanc"
+  - "Thomas Garnier"
+  - "Juliette Faure"
+  - "Nicolas Chevalier"
+  - "Clara Morin"
+  - "Alexandre Gauthier"
+  - "Emma Perrin"
+  - "Romain Mathieu"
+  - "Pauline Clement"
+  - "Julien Masson"
 
 malicious_url_paths:
   - "/frais-livraison"
+  - "/colissimo/affranchissement"
   - "/verifier-acces"
   - "/alerte-carte"
+  - "/securite/appareil-inconnu"
   - "/remboursement-impots"
+  - "/dgfip/virement-rib"
   - "/annuler-facture"
+  - "/paiement/contester-debit"
+  - "/sso/expiration-motdepasse"
+  - "/support/suspension-profil"
+  - "/concours/reclamer-gain"
+  - "/media/video-identifiee"
 
 safe_url_paths:
   - "/suivi"
+  - "/colis/statut"
   - "/espace-client"
   - "/releves"
   - "/commandes"
+  - "/factures"
   - "/assistance"
+  - "/securite/conseils"
+  - "/portail/maintenance"
 
 brands:
   - name: "La Poste"
@@ -64,6 +112,7 @@ brands:
     spoof_domains:
       - "laposte-colis-frais.test"
       - "suivi-colissimo-fr.invalid"
+      - "consigne-laposte-fr.test"
 
   - name: "Chronopost"
     slug: "chronopost"
@@ -74,6 +123,24 @@ brands:
       - "chronopost-douane-fr.test"
       - "relivraison-chronopost.invalid"
 
+  - name: "Mondial Relay"
+    slug: "mondialrelay"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "MRelay"
+    safe_domain: "mondialrelay.fr.example"
+    spoof_domains:
+      - "mondialrelay-point-frais.test"
+      - "colis-mondialrelay-fr.invalid"
+
+  - name: "DHL"
+    slug: "dhlfr"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DHL"
+    safe_domain: "dhl.fr.example"
+    spoof_domains:
+      - "dhl-frais-douane-fr.test"
+      - "colis-dhl-express.invalid"
+
   - name: "BNP Paribas"
     slug: "bnpparibas"
     topics: ["banking_alert", "mfa_verification"]
@@ -82,15 +149,34 @@ brands:
     spoof_domains:
       - "bnpparibas-securite-fr.test"
       - "alerte-bnp-verif.invalid"
+      - "cle-digitale-bnp.test"
 
   - name: "Credit Agricole"
     slug: "creditagricole"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "mfa_verification"]
     sms_sender_id: "CAgricole"
     safe_domain: "credit-agricole.fr.example"
     spoof_domains:
       - "ca-paiement-blocage.test"
-      - "securite-ca-fr.invalid"
+      - "securipass-ca-fr.invalid"
+
+  - name: "Societe Generale"
+    slug: "socgen"
+    topics: ["banking_alert"]
+    sms_sender_id: "SocGen"
+    safe_domain: "particuliers.sg.fr.example"
+    spoof_domains:
+      - "sg-pass-securite.test"
+      - "verif-carte-sg-fr.invalid"
+
+  - name: "PayPal"
+    slug: "paypalfr"
+    topics: ["banking_alert", "invoice_billing"]
+    sms_sender_id: "PayPal"
+    safe_domain: "paypal.fr.example"
+    spoof_domains:
+      - "paypal-litige-paiement.test"
+      - "securite-paypal-fr.invalid"
 
   - name: "DGFiP Impots"
     slug: "impotsgouv"
@@ -110,14 +196,32 @@ brands:
       - "edf-prime-energie.test"
       - "facture-edf-client.invalid"
 
-  - name: "HexagoneCloud"
-    slug: "hexagonecloud"
-    topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "HexaIT"
-    safe_domain: "hexagonecloud.fr.example"
+  - name: "Orange"
+    slug: "orangefr"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Orange"
+    safe_domain: "orange.fr.example"
     spoof_domains:
-      - "hexagonecloud-sso-mdp.test"
-      - "portail-hexagonecloud.invalid"
+      - "orange-facture-impayee.test"
+      - "mail-orange-verif.invalid"
+
+  - name: "Free Mobile"
+    slug: "freemobile"
+    topics: ["invoice_billing", "mfa_verification"]
+    sms_sender_id: "Free"
+    safe_domain: "mobile.free.fr.example"
+    spoof_domains:
+      - "free-espace-abonne-fr.test"
+      - "prelevement-free-rejet.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoftfr"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
+    spoof_domains:
+      - "microsoft365-acces-fr.test"
+      - "portail-office-verif.invalid"
 
   - name: "Fnac"
     slug: "fnac"
@@ -128,11 +232,20 @@ brands:
       - "fnac-facture-litige.test"
       - "concours-fnac-cadeau.invalid"
 
-  - name: "ReseauAzur"
-    slug: "reseauazur"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "AzurAuth"
-    safe_domain: "reseauazur.example.org"
+  - name: "Netflix"
+    slug: "netflixfr"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
     spoof_domains:
-      - "reseauazur-support-securite.test"
-      - "photo-reseauazur-connexion.invalid"
+      - "netflix-abonnement-suspendu.test"
+      - "paiement-netflix-fr.invalid"
+
+  - name: "Instagram"
+    slug: "instagramfr"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
+    spoof_domains:
+      - "instagram-assistance-fr.test"
+      - "photo-ig-connexion-fr.invalid"

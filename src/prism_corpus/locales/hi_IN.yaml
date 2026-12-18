@@ -5,32 +5,55 @@ phone_subscriber_digits: 3
 currency_symbol: "₹"
 
 small_amounts:
+  - "₹39"
   - "₹49"
+  - "₹65"
   - "₹79"
   - "₹99"
+  - "₹119"
   - "₹149"
+  - "₹179"
   - "₹199"
+  - "₹249"
+  - "₹299"
+  - "₹349"
 
 large_amounts:
+  - "₹2,499"
   - "₹4,850"
+  - "₹7,990"
   - "₹12,400"
+  - "₹18,750"
   - "₹24,990"
+  - "₹36,200"
   - "₹48,500"
+  - "₹64,000"
   - "₹85,000"
+  - "₹1,25,000"
+  - "₹1,80,000"
 
 tracking_prefixes:
   - "IN"
   - "IP"
   - "BDT"
   - "DLV"
+  - "DTC"
+  - "EKT"
 
 deadlines:
   - "18:00 IST today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 17:00"
+  - "Monday 09:30"
+  - "31 March"
   - "31 July"
+  - "30 September"
+  - "31 December"
 
 person_names:
   - "Aarav Sharma"
@@ -41,20 +64,44 @@ person_names:
   - "Neha Iyer"
   - "Arjun Mehta"
   - "Kavya Reddy"
+  - "Aditya Joshi"
+  - "Pooja Kulkarni"
+  - "Siddharth Rao"
+  - "Ishita Chatterjee"
+  - "Karan Malhotra"
+  - "Sneha Deshmukh"
+  - "Rahul Banerjee"
+  - "Meera Menon"
+  - "Nikhil Agarwal"
+  - "Tanvi Kapoor"
+  - "Pranav Mishra"
+  - "Riya Saxena"
 
 malicious_url_paths:
   - "/pay-delivery-charge"
+  - "/speedpost/customs-clearance"
   - "/kyc-update-now"
   - "/upi-security-alert"
+  - "/pan-link/reactivate"
   - "/itr-refund-claim"
+  - "/efiling/bank-verify"
   - "/cancel-emi-bill"
+  - "/autopay/stop-mandate"
+  - "/sso/reverify-login"
+  - "/appeal/profile-lock"
+  - "/rewards/festival-voucher"
+  - "/media/private-reel"
 
 safe_url_paths:
   - "/track-consignment"
+  - "/shipments/status"
   - "/netbanking/status"
   - "/statements"
   - "/orders"
+  - "/invoices"
   - "/support/cases"
+  - "/security/advisories"
+  - "/portal/maintenance"
 
 brands:
   - name: "India Post"
@@ -65,6 +112,7 @@ brands:
     spoof_domains:
       - "indiapost-customs-fee.test"
       - "speedpost-parcel-in.invalid"
+      - "dak-address-update.test"
 
   - name: "Blue Dart"
     slug: "bluedart"
@@ -75,6 +123,15 @@ brands:
       - "bluedart-address-fee.test"
       - "track-bluedart-in.invalid"
 
+  - name: "Delhivery"
+    slug: "delhivery"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DLHVRY"
+    safe_domain: "delhivery.com.example"
+    spoof_domains:
+      - "delhivery-shipment-hold.test"
+      - "pay-delhivery-in.invalid"
+
   - name: "State Bank of India"
     slug: "sbi"
     topics: ["banking_alert", "mfa_verification"]
@@ -83,15 +140,34 @@ brands:
     spoof_domains:
       - "sbi-yono-kyc-verify.test"
       - "alert-onlinesbi-in.invalid"
+      - "pan-update-sbi.test"
 
   - name: "HDFC Bank"
     slug: "hdfcbank"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "mfa_verification"]
     sms_sender_id: "HDFCBK"
     safe_domain: "hdfcbank.com.example"
     spoof_domains:
       - "hdfc-upi-block-alert.test"
       - "secure-hdfcbank-in.invalid"
+
+  - name: "ICICI Bank"
+    slug: "icicibank"
+    topics: ["banking_alert"]
+    sms_sender_id: "ICICIB"
+    safe_domain: "icicibank.com.example"
+    spoof_domains:
+      - "icici-imobile-verify.test"
+      - "card-alert-icici.invalid"
+
+  - name: "Axis Bank"
+    slug: "axisbank"
+    topics: ["banking_alert"]
+    sms_sender_id: "AXISBK"
+    safe_domain: "axisbank.com.example"
+    spoof_domains:
+      - "axis-debit-freeze-in.test"
+      - "kyc-axisbank-online.invalid"
 
   - name: "Income Tax India"
     slug: "incometaxin"
@@ -111,29 +187,56 @@ brands:
       - "tatapower-bill-subsidy.test"
       - "pay-tatapower-in.invalid"
 
-  - name: "BharatCloud IT"
-    slug: "bharatcloud"
-    topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "BHCLUD"
-    safe_domain: "bharatcloud.in.example"
+  - name: "Jio"
+    slug: "jioin"
+    topics: ["invoice_billing", "mfa_verification"]
+    sms_sender_id: "JIOINF"
+    safe_domain: "jio.com.example"
     spoof_domains:
-      - "bharatcloud-sso-expiry.test"
-      - "portal-bharatcloud.invalid"
+      - "jio-sim-kyc-suspend.test"
+      - "myjio-recharge-refund.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoftin"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
+    spoof_domains:
+      - "microsoft365-sso-in.test"
+      - "office-login-reverify.invalid"
 
   - name: "Flipkart"
     slug: "flipkart"
-    topics: ["invoice_billing", "prize_giveaway"]
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
     sms_sender_id: "FLPKRT"
     safe_domain: "flipkart.com.example"
     spoof_domains:
       - "flipkart-order-cancel.test"
       - "flipkart-mega-prize.invalid"
 
-  - name: "MitroSocial"
-    slug: "mitrosocial"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "MITRID"
-    safe_domain: "mitrosocial.example.org"
+  - name: "Amazon"
+    slug: "amazonin"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "AMZNIN"
+    safe_domain: "amazon.in.example"
     spoof_domains:
-      - "mitrosocial-safety-help.test"
-      - "clip-mitrosocial-login.invalid"
+      - "amazon-in-pay-dispute.test"
+      - "spin-win-amazon-in.invalid"
+
+  - name: "Netflix"
+    slug: "netflixin"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "NTFLIX"
+    safe_domain: "netflix.com.example"
+    spoof_domains:
+      - "netflix-upi-autopay-in.test"
+      - "renew-netflix-in.invalid"
+
+  - name: "Instagram"
+    slug: "instagramin"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "INSTAG"
+    safe_domain: "instagram.com.example"
+    spoof_domains:
+      - "instagram-verify-badge-in.test"
+      - "reels-ig-tagged-in.invalid"

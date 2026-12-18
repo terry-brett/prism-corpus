@@ -6,33 +6,61 @@ phone_subscriber_digits: 2
 currency_symbol: "$"
 
 small_amounts:
+  - "$1.49"
+  - "$1.85"
   - "$1.95"
+  - "$2.25"
   - "$2.49"
+  - "$2.79"
   - "$2.99"
+  - "$3.30"
   - "$3.75"
+  - "$4.20"
   - "$4.50"
+  - "$4.99"
+  - "$5.50"
+  - "$6.25"
 
 large_amounts:
+  - "$64.99"
+  - "$85.22"
   - "$94.50"
+  - "$142.80"
   - "$185.00"
+  - "$260.00"
   - "$340.25"
+  - "$489.99"
   - "$725.00"
+  - "$925.45"
   - "$1,400.00"
+  - "$1,950.00"
   - "$2,650.00"
+  - "$3,840.00"
 
 tracking_prefixes:
   - "USPS"
   - "FDX"
   - "UPS"
   - "US"
+  - "DHL"
+  - "AMZ"
 
 deadlines:
+  - "5:00 PM EST today"
   - "6:00 PM EST today"
+  - "9:00 PM PST tonight"
   - "11:59 PM tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 5:00 PM"
+  - "Monday 9:00 AM"
+  - "March 15"
   - "April 15"
+  - "July 31"
+  - "October 15"
+  - "December 16"
 
 person_names:
   - "Taylor Brooks"
@@ -43,20 +71,48 @@ person_names:
   - "Marcus Johnson"
   - "Elena Ramirez"
   - "Noah Zimmerman"
+  - "Chloe Foster"
+  - "Caleb Henderson"
+  - "Aaliyah Washington"
+  - "Logan Sullivan"
+  - "Hannah Kim"
+  - "Lucas Bennett"
+  - "Natalie Morales"
+  - "Owen Coleman"
+  - "Zoe Jenkins"
+  - "Gabriel Perry"
+  - "Audrey Powell"
+  - "Isaac Long"
+  - "Claire Patterson"
+  - "Dylan Flores"
 
 malicious_url_paths:
   - "/redelivery-fee"
+  - "/usps-hold/release-fee"
   - "/verify-login"
   - "/fraud-review"
+  - "/security/device-auth"
   - "/tax-refund-claim"
+  - "/eip-deposit/bank-form"
   - "/dispute-invoice"
+  - "/billing/cancel-order"
+  - "/sso/password-reset"
+  - "/appeal/account-status"
+  - "/rewards/gift-claim"
+  - "/media/tagged-clip"
+  - "/wallet/verify-transfer"
 
 safe_url_paths:
   - "/track"
+  - "/shipments/status"
   - "/account/activity"
   - "/statements"
   - "/orders"
+  - "/orders/receipts"
   - "/help/cases"
+  - "/security/alerts"
+  - "/portal/maintenance"
+  - "/community/live"
 
 brands:
   - name: "USPS"
@@ -67,6 +123,7 @@ brands:
     spoof_domains:
       - "usps-redelivery-fee.test"
       - "track-usps-package.invalid"
+      - "informed-usps-hold.test"
 
   - name: "FedEx"
     slug: "fedex"
@@ -76,6 +133,16 @@ brands:
     spoof_domains:
       - "fedex-customs-hold.test"
       - "delivery-fedex-us.invalid"
+      - "fedex-address-fee.test"
+
+  - name: "UPS"
+    slug: "ups"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "UPS"
+    safe_domain: "ups.com.example"
+    spoof_domains:
+      - "ups-mychoice-fee.test"
+      - "parcel-ups-hold.invalid"
 
   - name: "Chase"
     slug: "chase"
@@ -85,15 +152,52 @@ brands:
     spoof_domains:
       - "chase-fraud-verify.test"
       - "secure-chase-login.invalid"
+      - "alerts-jpmchase.test"
 
   - name: "Bank of America"
     slug: "bofa"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "mfa_verification"]
     sms_sender_id: "BofA"
     safe_domain: "bankofamerica.com.example"
     spoof_domains:
       - "bofa-alert-unlock.test"
       - "verify-bofa-account.invalid"
+
+  - name: "Wells Fargo"
+    slug: "wellsfargo"
+    topics: ["banking_alert"]
+    sms_sender_id: "WellsFargo"
+    safe_domain: "wellsfargo.com.example"
+    spoof_domains:
+      - "wellsfargo-locked-auth.test"
+      - "secure-wellsfargo-us.invalid"
+
+  - name: "Capital One"
+    slug: "capitalone"
+    topics: ["banking_alert"]
+    sms_sender_id: "CapitalOne"
+    safe_domain: "capitalone.com.example"
+    spoof_domains:
+      - "capitalone-card-freeze.test"
+      - "verify-capitalone-us.invalid"
+
+  - name: "PayPal"
+    slug: "paypalus"
+    topics: ["banking_alert", "invoice_billing", "mfa_verification"]
+    sms_sender_id: "PayPal"
+    safe_domain: "paypal.com.example"
+    spoof_domains:
+      - "paypal-appsecurity-us.test"
+      - "cancel-paypal-invoice.invalid"
+
+  - name: "Coinbase"
+    slug: "coinbase"
+    topics: ["banking_alert", "mfa_verification", "prize_giveaway"]
+    sms_sender_id: "Coinbase"
+    safe_domain: "coinbase.com.example"
+    spoof_domains:
+      - "coinbase-vault-unlock.test"
+      - "auth-coinbase-device.invalid"
 
   - name: "IRS"
     slug: "irs"
@@ -103,39 +207,76 @@ brands:
     spoof_domains:
       - "irs-refund-claim.test"
       - "gov-irs-rebate.invalid"
+      - "irs-correspondence-us.test"
 
-  - name: "ConEdison"
-    slug: "coned"
-    topics: ["tax_rebate", "invoice_billing"]
-    sms_sender_id: "ConEd"
-    safe_domain: "coned.com.example"
+  - name: "AT&T"
+    slug: "att"
+    topics: ["invoice_billing", "mfa_verification"]
+    sms_sender_id: "ATT"
+    safe_domain: "att.com.example"
     spoof_domains:
-      - "coned-bill-credit.test"
-      - "billing-coned-pay.invalid"
+      - "att-wireless-suspend.test"
+      - "myatt-bill-dispute.invalid"
 
-  - name: "SummitCloud IT"
-    slug: "summitcloud"
+  - name: "Comcast Xfinity"
+    slug: "comcast"
+    topics: ["invoice_billing", "tax_rebate"]
+    sms_sender_id: "Xfinity"
+    safe_domain: "xfinity.com.example"
+    spoof_domains:
+      - "xfinity-account-credit.test"
+      - "billing-comcast-us.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoftus"
     topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "SummitIT"
-    safe_domain: "summitcloud.com.example"
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
     spoof_domains:
-      - "summitcloud-sso-reset.test"
-      - "auth-summitcloud.invalid"
+      - "microsoft365-sso-us.test"
+      - "office-credential-reset.invalid"
 
-  - name: "Target"
-    slug: "target"
-    topics: ["invoice_billing", "prize_giveaway"]
-    sms_sender_id: "Target"
-    safe_domain: "target.com.example"
+  - name: "DocuSign"
+    slug: "docusignus"
+    topics: ["credential_expiry", "invoice_billing"]
+    sms_sender_id: "DocuSign"
+    safe_domain: "docusign.com.example"
     spoof_domains:
-      - "target-order-cancel.test"
-      - "target-gift-reward.invalid"
+      - "docusign-document-auth.test"
+      - "secure-docusign-portal.invalid"
 
-  - name: "PulseSocial"
-    slug: "pulsesocial"
+  - name: "Apple"
+    slug: "appleus"
+    topics: ["mfa_verification", "invoice_billing", "credential_expiry"]
+    sms_sender_id: "Apple"
+    safe_domain: "apple.com.example"
+    spoof_domains:
+      - "icloud-id-lock-verify.test"
+      - "apple-billing-receipt.invalid"
+
+  - name: "Amazon"
+    slug: "amazonus"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "Amazon"
+    safe_domain: "amazon.com.example"
+    spoof_domains:
+      - "amazon-order-hold-us.test"
+      - "prime-reward-claim.invalid"
+
+  - name: "Netflix"
+    slug: "netflixus"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
+    spoof_domains:
+      - "netflix-billing-retry.test"
+      - "account-netflix-us.invalid"
+
+  - name: "Instagram"
+    slug: "instagramus"
     topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "PulseAuth"
-    safe_domain: "pulsesocial.example.org"
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
     spoof_domains:
-      - "pulsesocial-support-appeal.test"
-      - "clips-pulsesocial-view.invalid"
+      - "instagram-badge-support.test"
+      - "reels-ig-private-view.invalid"

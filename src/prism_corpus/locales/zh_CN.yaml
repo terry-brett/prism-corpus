@@ -5,32 +5,55 @@ phone_subscriber_digits: 3
 currency_symbol: "¥"
 
 small_amounts:
+  - "¥6.00"
   - "¥8.00"
+  - "¥10.00"
   - "¥12.00"
+  - "¥15.00"
   - "¥15.50"
+  - "¥18.00"
   - "¥19.90"
+  - "¥22.00"
   - "¥25.00"
+  - "¥29.90"
+  - "¥35.00"
 
 large_amounts:
+  - "¥368.00"
   - "¥580.00"
+  - "¥899.00"
   - "¥1,260.00"
+  - "¥1,880.00"
   - "¥2,880.00"
+  - "¥3,960.00"
   - "¥5,400.00"
+  - "¥7,250.00"
   - "¥9,600.00"
+  - "¥14,800.00"
+  - "¥22,000.00"
 
 tracking_prefixes:
   - "SF"
   - "CN"
   - "EMS"
   - "YT"
+  - "ZTO"
+  - "JD"
 
 deadlines:
-  - "18:00 today"
+  - "18:00 CST today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 17:00"
+  - "Monday 09:00"
+  - "31 March"
   - "30 June"
+  - "15 October"
+  - "12 December"
 
 person_names:
   - "Wei Zhang"
@@ -41,20 +64,44 @@ person_names:
   - "Jing Yang"
   - "Lei Zhao"
   - "Xinyi Huang"
+  - "Jun Zhou"
+  - "Yan Wu"
+  - "Ming Xu"
+  - "Ting Sun"
+  - "Bo Ma"
+  - "Na Zhu"
+  - "Peng Hu"
+  - "Lin Guo"
+  - "Tao He"
+  - "Qian Gao"
+  - "Yu Lin"
+  - "Rui Zheng"
 
 malicious_url_paths:
   - "/kuaidi-fee"
+  - "/haiguan/pay-duty"
   - "/verify-zhanghu"
   - "/anquan-check"
+  - "/device/unusual-signin"
   - "/tuishui-claim"
+  - "/geshui/bank-refund"
   - "/bill-cancel"
+  - "/autopay/stop-deduction"
+  - "/sso/password-expire"
+  - "/appeal/account-freeze"
+  - "/hongbao/claim-prize"
+  - "/media/tagged-video"
 
 safe_url_paths:
   - "/chaxun"
+  - "/express/status"
   - "/account/overview"
   - "/zhangdan"
   - "/dingdan"
+  - "/receipts"
   - "/kefu"
+  - "/security/notices"
+  - "/portal/maintenance"
 
 brands:
   - name: "SF Express"
@@ -65,6 +112,7 @@ brands:
     spoof_domains:
       - "sfexpress-customs-cn.test"
       - "track-sf-kuaidi.invalid"
+      - "sf-redelivery-pay.test"
 
   - name: "China Post EMS"
     slug: "chinapost"
@@ -75,6 +123,15 @@ brands:
       - "chinapost-ems-fee.test"
       - "ems-parcel-hold-cn.invalid"
 
+  - name: "Cainiao"
+    slug: "cainiao"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Cainiao"
+    safe_domain: "cainiao.com.example"
+    spoof_domains:
+      - "cainiao-station-fee.test"
+      - "guoguo-parcel-cn.invalid"
+
   - name: "ICBC"
     slug: "icbc"
     topics: ["banking_alert", "mfa_verification"]
@@ -83,10 +140,29 @@ brands:
     spoof_domains:
       - "icbc-security-verify.test"
       - "auth-icbc-cn.invalid"
+      - "epass-icbc-check.test"
+
+  - name: "China Merchants Bank"
+    slug: "cmbchina"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "CMB"
+    safe_domain: "cmbchina.com.example"
+    spoof_domains:
+      - "cmb-card-protect-cn.test"
+      - "verify-cmbchina.invalid"
+
+  - name: "Bank of China"
+    slug: "boc"
+    topics: ["banking_alert"]
+    sms_sender_id: "BankChina"
+    safe_domain: "boc.cn.example"
+    spoof_domains:
+      - "boc-forex-alert.test"
+      - "netbank-boc-cn.invalid"
 
   - name: "Alipay"
     slug: "alipay"
-    topics: ["banking_alert", "invoice_billing"]
+    topics: ["banking_alert", "invoice_billing", "mfa_verification"]
     sms_sender_id: "Alipay"
     safe_domain: "alipay.com.example"
     spoof_domains:
@@ -120,14 +196,41 @@ brands:
       - "huaxiacloud-sso-reset.test"
       - "login-huaxiacloud.invalid"
 
+  - name: "Microsoft"
+    slug: "microsoftcn"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
+    spoof_domains:
+      - "microsoft365-sso-cn.test"
+      - "office-verify-cn.invalid"
+
   - name: "JD Mall"
     slug: "jdmall"
-    topics: ["invoice_billing", "prize_giveaway"]
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
     sms_sender_id: "JDMall"
     safe_domain: "jd.com.example"
     spoof_domains:
       - "jd-order-dispute.test"
       - "jd-lucky-reward.invalid"
+
+  - name: "Taobao"
+    slug: "taobao"
+    topics: ["invoice_billing", "prize_giveaway"]
+    sms_sender_id: "Taobao"
+    safe_domain: "taobao.com.example"
+    spoof_domains:
+      - "taobao-refund-claim.test"
+      - "hongbao-taobao-win.invalid"
+
+  - name: "Apple"
+    slug: "applecn"
+    topics: ["mfa_verification", "invoice_billing", "credential_expiry"]
+    sms_sender_id: "Apple"
+    safe_domain: "apple.com.cn.example"
+    spoof_domains:
+      - "appleid-security-cn.test"
+      - "icloud-unlock-cn.invalid"
 
   - name: "WeLinkSocial"
     slug: "welinksocial"

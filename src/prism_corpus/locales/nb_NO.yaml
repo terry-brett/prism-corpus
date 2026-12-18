@@ -6,34 +6,61 @@ phone_subscriber_digits: 3
 currency_symbol: "kr"
 
 small_amounts:
+  - "25 kr"
   - "29 kr"
+  - "35 kr"
   - "39 kr"
   - "45 kr"
   - "49 kr"
+  - "55 kr"
   - "59 kr"
+  - "69 kr"
   - "75 kr"
+  - "89 kr"
+  - "99 kr"
+  - "119 kr"
+  - "149 kr"
 
 large_amounts:
+  - "649 kr"
   - "890 kr"
+  - "1 190 kr"
   - "1 450 kr"
+  - "1 990 kr"
   - "2 790 kr"
+  - "3 450 kr"
   - "4 320 kr"
+  - "5 980 kr"
   - "7 850 kr"
+  - "11 200 kr"
   - "14 600 kr"
+  - "22 400 kr"
+  - "34 900 kr"
 
 tracking_prefixes:
   - "NO"
   - "PB"
   - "PND"
   - "HJ"
+  - "DHL"
+  - "BRG"
 
 deadlines:
+  - "16:00 CET today"
   - "18:00 today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 16:00"
+  - "Monday 09:00"
+  - "Thursday 15:30"
+  - "14 February"
+  - "30 April"
   - "17 May"
+  - "20 August"
   - "15 November"
 
 person_names:
@@ -47,20 +74,48 @@ person_names:
   - "Kristian Kristiansen"
   - "Maja Karlsen"
   - "Jonas Johnsen"
+  - "Astrid Pettersen"
+  - "Sander Eriksen"
+  - "Thea Berg"
+  - "Hakon Haugen"
+  - "Amalie Hagen"
+  - "Tobias Johannessen"
+  - "Frida Andreassen"
+  - "Mathias Jacobsen"
+  - "Vilde Dahl"
+  - "Eirik Jorgensen"
+  - "Tiril Halvorsen"
+  - "Oskar Solberg"
+  - "Silje Moen"
+  - "Anders Lie"
 
 malicious_url_paths:
   - "/betal-tollgebyr"
+  - "/levering/utlevering-gebyr"
   - "/bekreft-konto"
   - "/sikkerhet-sjekk"
+  - "/bankid/verifiser-sesjon"
   - "/skatt-utbetaling"
+  - "/refusjon/kontonummer"
   - "/avbryt-faktura"
+  - "/betaling/stopp-trekk"
+  - "/sso/forny-passord"
+  - "/konto/opphev-sperring"
+  - "/premie/hent-gavekort"
+  - "/media/privat-video"
+  - "/varsel/ny-enhet"
 
 safe_url_paths:
   - "/sporing"
+  - "/pakke/status"
   - "/min-side"
   - "/oversikt"
+  - "/faktura/historikk"
   - "/ordre"
   - "/kundeservice"
+  - "/sikkerhet/rad"
+  - "/drift/planlagt-vedlikehold"
+  - "/innstillinger"
 
 brands:
   - name: "Posten Bring"
@@ -71,6 +126,7 @@ brands:
     spoof_domains:
       - "posten-tollgebyr-no.test"
       - "sporing-posten-pakke.invalid"
+      - "utlevering-posten-no.test"
 
   - name: "PostNord Norge"
     slug: "postnord"
@@ -80,6 +136,7 @@ brands:
     spoof_domains:
       - "postnord-levering-gebyr.test"
       - "pakke-postnord-no.invalid"
+      - "my-postnord-toll.test"
 
   - name: "Helthjem"
     slug: "helthjem"
@@ -90,6 +147,15 @@ brands:
       - "helthjem-frakt-betaling.test"
       - "min-helthjem-pakke.invalid"
 
+  - name: "DHL"
+    slug: "dhlno"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DHL"
+    safe_domain: "dhl.no.example"
+    spoof_domains:
+      - "dhl-fortolling-no.test"
+      - "express-dhl-pakke.invalid"
+
   - name: "DNB"
     slug: "dnb"
     topics: ["banking_alert", "mfa_verification"]
@@ -98,6 +164,34 @@ brands:
     spoof_domains:
       - "dnb-sikkerhet-varsel.test"
       - "bekreft-dnb-bankid.invalid"
+      - "nettbank-dnb-kontroll.test"
+
+  - name: "Nordea"
+    slug: "nordeano"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Nordea"
+    safe_domain: "nordea.no.example"
+    spoof_domains:
+      - "nordea-kort-sperring.test"
+      - "sikkerhet-nordea-no.invalid"
+
+  - name: "SpareBank 1"
+    slug: "sparebank1"
+    topics: ["banking_alert"]
+    sms_sender_id: "SpareBank1"
+    safe_domain: "sparebank1.no.example"
+    spoof_domains:
+      - "sb1-betaling-kontroll.test"
+      - "varsel-sparebank1-no.invalid"
+
+  - name: "Nets"
+    slug: "netsno"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "Nets"
+    safe_domain: "nets.eu.example"
+    spoof_domains:
+      - "nets-bankaxept-verifiser.test"
+      - "kortkontroll-nets-no.invalid"
 
   - name: "Vipps"
     slug: "vipps"
@@ -107,6 +201,7 @@ brands:
     spoof_domains:
       - "vipps-betaling-stopp.test"
       - "vipps-premie-krav.invalid"
+      - "sikkerhet-vipps-no.test"
 
   - name: "Skatteetaten"
     slug: "skatteetaten"
@@ -116,6 +211,16 @@ brands:
     spoof_domains:
       - "skatteetaten-refusjon-no.test"
       - "altinn-skatt-utbetaling.invalid"
+      - "skattemelding-oppgjor.test"
+
+  - name: "Altinn"
+    slug: "altinn"
+    topics: ["tax_rebate", "credential_expiry"]
+    sms_sender_id: "Altinn"
+    safe_domain: "altinn.no.example"
+    spoof_domains:
+      - "altinn-melding-utbetaling.test"
+      - "idporten-altinn-sjekk.invalid"
 
   - name: "Fjordkraft"
     slug: "fjordkraft"
@@ -126,14 +231,23 @@ brands:
       - "fjordkraft-stromstotte.test"
       - "faktura-fjordkraft-no.invalid"
 
-  - name: "NordicCloud"
-    slug: "nordiccloud"
-    topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "NordicIT"
-    safe_domain: "nordiccloud.no.example"
+  - name: "Telenor"
+    slug: "telenor"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Telenor"
+    safe_domain: "telenor.no.example"
     spoof_domains:
-      - "nordiccloud-sso-passord.test"
-      - "login-nordiccloud.invalid"
+      - "telenor-faktura-forfall.test"
+      - "online-epost-telenor.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoftno"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
+    spoof_domains:
+      - "microsoft365-sso-no.test"
+      - "login-office-bekreft.invalid"
 
   - name: "Komplett"
     slug: "komplett"
@@ -144,11 +258,29 @@ brands:
       - "komplett-ordre-sjekk.test"
       - "komplett-konkurranse.invalid"
 
-  - name: "NordicSocial"
-    slug: "nordicsocial"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "NordicAuth"
-    safe_domain: "nordicsocial.example.org"
+  - name: "Netflix"
+    slug: "netflixno"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
     spoof_domains:
-      - "nordicsocial-sikkerhet.test"
-      - "video-nordicsocial-login.invalid"
+      - "netflix-kort-avvist-no.test"
+      - "konto-netflix-forny.invalid"
+
+  - name: "Instagram"
+    slug: "instagramno"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
+    spoof_domains:
+      - "instagram-support-no.test"
+      - "video-instagram-innlogging.invalid"
+
+  - name: "Facebook"
+    slug: "facebookno"
+    topics: ["social_curiosity_lure", "account_verification", "prize_giveaway"]
+    sms_sender_id: "MetaAuth"
+    safe_domain: "facebook.com.example"
+    spoof_domains:
+      - "meta-konto-advarsel-no.test"
+      - "fb-tagget-bilde-no.invalid"

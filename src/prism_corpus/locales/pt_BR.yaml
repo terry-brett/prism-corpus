@@ -5,31 +5,55 @@ phone_subscriber_digits: 3
 currency_symbol: "R$"
 
 small_amounts:
+  - "R$ 7,90"
   - "R$ 9,90"
+  - "R$ 11,50"
   - "R$ 12,50"
   - "R$ 14,90"
+  - "R$ 16,80"
   - "R$ 19,90"
+  - "R$ 22,40"
   - "R$ 24,50"
+  - "R$ 27,90"
+  - "R$ 32,00"
+  - "R$ 39,90"
 
 large_amounts:
+  - "R$ 189,90"
+  - "R$ 275,00"
   - "R$ 340,00"
+  - "R$ 498,50"
   - "R$ 680,50"
+  - "R$ 945,00"
   - "R$ 1.250,00"
+  - "R$ 1.890,00"
   - "R$ 2.490,00"
+  - "R$ 3.620,00"
   - "R$ 4.800,00"
+  - "R$ 7.450,00"
 
 tracking_prefixes:
   - "BR"
   - "COR"
   - "JDL"
+  - "SED"
+  - "DHL"
+  - "LOG"
 
 deadlines:
-  - "18:00 today"
+  - "18:00 BRT today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 17:00"
+  - "Monday 09:00"
+  - "30 April"
   - "31 May"
+  - "30 September"
+  - "20 November"
 
 person_names:
   - "Beatriz Silva"
@@ -40,20 +64,44 @@ person_names:
   - "Lucas Pereira"
   - "Juliana Almeida"
   - "Thiago Ferreira"
+  - "Camila Rodrigues"
+  - "Felipe Lima"
+  - "Amanda Gomes"
+  - "Bruno Ribeiro"
+  - "Fernanda Carvalho"
+  - "Gustavo Martins"
+  - "Leticia Araujo"
+  - "Pedro Rocha"
+  - "Carolina Barbosa"
+  - "Rodrigo Dias"
+  - "Aline Castro"
+  - "Matheus Cardoso"
 
 malicious_url_paths:
   - "/taxa-alfandega"
+  - "/encomenda/regularizar-envio"
   - "/validar-acesso"
   - "/alerta-pix"
+  - "/seguranca/dispositivo-novo"
   - "/restituicao-irpf"
+  - "/receita/cadastro-chave-pix"
   - "/cancelar-cobranca"
+  - "/fatura/contestar-compra"
+  - "/sso/renovar-senha"
+  - "/suporte/evitar-suspensao"
+  - "/sorteio/resgatar-premio"
+  - "/media/video-marcado"
 
 safe_url_paths:
   - "/rastreamento"
+  - "/encomendas/status"
   - "/minha-conta"
   - "/faturas"
   - "/pedidos"
+  - "/comprovantes"
   - "/suporte"
+  - "/seguranca/avisos"
+  - "/portal/manutencao"
 
 brands:
   - name: "Correios"
@@ -64,6 +112,7 @@ brands:
     spoof_domains:
       - "correios-taxa-entrega.test"
       - "rastreio-encomenda-br.invalid"
+      - "alfandega-correios-pago.test"
 
   - name: "Jadlog"
     slug: "jadlog"
@@ -74,6 +123,15 @@ brands:
       - "jadlog-pacote-retido.test"
       - "entrega-jadlog-br.invalid"
 
+  - name: "DHL"
+    slug: "dhlbr"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DHL"
+    safe_domain: "dhl.com.br.example"
+    spoof_domains:
+      - "dhl-aduana-brasil.test"
+      - "remessa-dhl-br.invalid"
+
   - name: "Nubank"
     slug: "nubank"
     topics: ["banking_alert", "mfa_verification"]
@@ -82,15 +140,43 @@ brands:
     spoof_domains:
       - "nubank-alerta-pix.test"
       - "seguranca-nubank-br.invalid"
+      - "verifica-roxinho-nu.test"
 
   - name: "Itau"
     slug: "itau"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "mfa_verification"]
     sms_sender_id: "Itau"
     safe_domain: "itau.com.br.example"
     spoof_domains:
       - "itau-bloqueio-cartao.test"
-      - "acesso-itau-br.invalid"
+      - "itoken-itau-br.invalid"
+
+  - name: "Bradesco"
+    slug: "bradesco"
+    topics: ["banking_alert"]
+    sms_sender_id: "Bradesco"
+    safe_domain: "bradesco.com.br.example"
+    spoof_domains:
+      - "bradesco-chave-seguranca.test"
+      - "alerta-bradesco-pix.invalid"
+
+  - name: "Banco do Brasil"
+    slug: "bancodobrasil"
+    topics: ["banking_alert"]
+    sms_sender_id: "BBrasil"
+    safe_domain: "bb.com.br.example"
+    spoof_domains:
+      - "bb-autorizacao-acesso.test"
+      - "seguranca-bb-br.invalid"
+
+  - name: "Caixa"
+    slug: "caixa"
+    topics: ["banking_alert", "tax_rebate"]
+    sms_sender_id: "Caixa"
+    safe_domain: "caixa.gov.br.example"
+    spoof_domains:
+      - "caixa-tem-liberacao.test"
+      - "alerta-caixa-gov-br.invalid"
 
   - name: "Receita Federal"
     slug: "receitafederal"
@@ -110,14 +196,14 @@ brands:
       - "enel-credito-tarifa.test"
       - "segunda-via-enel-br.invalid"
 
-  - name: "SulCloud TI"
-    slug: "sulcloud"
+  - name: "Microsoft"
+    slug: "microsoftbr"
     topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "SulCloud"
-    safe_domain: "sulcloud.com.br.example"
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
     spoof_domains:
-      - "sulcloud-sso-senha.test"
-      - "portal-sulcloud-br.invalid"
+      - "microsoft365-acesso-br.test"
+      - "office-senha-expira.invalid"
 
   - name: "Magazine Luiza"
     slug: "magalu"
@@ -128,11 +214,29 @@ brands:
       - "magalu-fatura-compra.test"
       - "premio-magalu-br.invalid"
 
-  - name: "RedeConecta"
-    slug: "redeconecta"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "ConectaID"
-    safe_domain: "redeconecta.example.org"
+  - name: "Amazon"
+    slug: "amazonbr"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "Amazon"
+    safe_domain: "amazon.com.br.example"
     spoof_domains:
-      - "redeconecta-suporte-conta.test"
-      - "video-redeconecta-login.invalid"
+      - "amazon-pedido-retido-br.test"
+      - "cupom-amazon-br.invalid"
+
+  - name: "Netflix"
+    slug: "netflixbr"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
+    spoof_domains:
+      - "netflix-cobranca-pendente.test"
+      - "conta-netflix-br.invalid"
+
+  - name: "Instagram"
+    slug: "instagrambr"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
+    spoof_domains:
+      - "instagram-suporte-br.test"
+      - "reels-ig-marcado-br.invalid"

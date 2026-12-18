@@ -5,31 +5,55 @@ phone_subscriber_digits: 3
 currency_symbol: "€"
 
 small_amounts:
+  - "€1.45"
   - "€1.79"
+  - "€1.99"
+  - "€2.25"
   - "€2.49"
+  - "€2.79"
   - "€2.99"
+  - "€3.40"
   - "€3.60"
+  - "€4.15"
   - "€4.95"
+  - "€5.50"
 
 large_amounts:
+  - "€79.90"
   - "€120.00"
+  - "€184.50"
   - "€245.80"
+  - "€329.00"
   - "€410.50"
+  - "€615.00"
   - "€890.00"
+  - "€1,240.00"
   - "€1,450.00"
+  - "€2,180.00"
+  - "€3,250.00"
 
 tracking_prefixes:
   - "ES"
   - "COR"
   - "SEU"
+  - "MRW"
+  - "DHL"
+  - "GLS"
 
 deadlines:
-  - "18:00 today"
+  - "18:00 CET today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 17:00"
+  - "Monday 09:00"
+  - "15 April"
   - "30 June"
+  - "30 September"
+  - "15 November"
 
 person_names:
   - "Lucia Fernandez"
@@ -40,20 +64,44 @@ person_names:
   - "Diego Sanchez"
   - "Elena Navarro"
   - "Pablo Ruiz"
+  - "Valeria Moreno"
+  - "Hugo Alvarez"
+  - "Paula Romero"
+  - "Daniel Alonso"
+  - "Alba Gutierrez"
+  - "Adrian Torres"
+  - "Marta Dominguez"
+  - "Javier Vazquez"
+  - "Claudia Ramos"
+  - "Sergio Gil"
+  - "Irene Serrano"
+  - "Marcos Molina"
 
 malicious_url_paths:
   - "/pago-aduana"
+  - "/envio/tasa-pendiente"
   - "/verificar-cuenta"
   - "/alerta-seguridad"
+  - "/banca/validar-dispositivo"
   - "/reembolso-fiscal"
+  - "/renta/abono-cuenta"
   - "/cancelar-cargo"
+  - "/facturacion/anular-pago"
+  - "/sso/renovar-clave"
+  - "/soporte/evitar-bloqueo"
+  - "/sorteo/reclamar-premio"
+  - "/media/video-etiquetado"
 
 safe_url_paths:
   - "/seguimiento"
+  - "/envios/estado"
   - "/area-clientes"
   - "/extractos"
   - "/pedidos"
+  - "/facturas"
   - "/soporte"
+  - "/seguridad/avisos"
+  - "/portal/mantenimiento"
 
 brands:
   - name: "Correos"
@@ -64,6 +112,7 @@ brands:
     spoof_domains:
       - "correos-envio-tasa.test"
       - "paquete-correos-es.invalid"
+      - "aduana-correos-pago.test"
 
   - name: "SEUR"
     slug: "seur"
@@ -74,6 +123,24 @@ brands:
       - "seur-entrega-pago.test"
       - "aviso-seur-es.invalid"
 
+  - name: "MRW"
+    slug: "mrw"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "MRW"
+    safe_domain: "mrw.es.example"
+    spoof_domains:
+      - "mrw-reparto-pendiente.test"
+      - "seguimiento-mrw-es.invalid"
+
+  - name: "DHL"
+    slug: "dhles"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "DHL"
+    safe_domain: "dhl.es.example"
+    spoof_domains:
+      - "dhl-aduana-espana.test"
+      - "entrega-dhl-es.invalid"
+
   - name: "Banco Santander"
     slug: "santander"
     topics: ["banking_alert", "mfa_verification"]
@@ -82,15 +149,34 @@ brands:
     spoof_domains:
       - "santander-alerta-seguridad.test"
       - "acceso-santander-es.invalid"
+      - "firma-santander-clave.test"
 
   - name: "BBVA"
     slug: "bbva"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "mfa_verification"]
     sms_sender_id: "BBVA"
     safe_domain: "bbva.es.example"
     spoof_domains:
       - "bbva-verificacion-pago.test"
       - "seguridad-bbva-es.invalid"
+
+  - name: "CaixaBank"
+    slug: "caixabank"
+    topics: ["banking_alert"]
+    sms_sender_id: "CaixaBank"
+    safe_domain: "caixabank.es.example"
+    spoof_domains:
+      - "caixabanknow-alerta.test"
+      - "verifica-caixabank-es.invalid"
+
+  - name: "PayPal"
+    slug: "paypales"
+    topics: ["banking_alert", "invoice_billing"]
+    sms_sender_id: "PayPal"
+    safe_domain: "paypal.es.example"
+    spoof_domains:
+      - "paypal-cargo-revision.test"
+      - "seguridad-paypal-es.invalid"
 
   - name: "Agencia Tributaria"
     slug: "aeat"
@@ -110,14 +196,23 @@ brands:
       - "iberdrola-bono-factura.test"
       - "recibo-iberdrola-es.invalid"
 
-  - name: "IberiaCloud IT"
-    slug: "iberiacloud"
-    topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "IberiaIT"
-    safe_domain: "iberiacloud.es.example"
+  - name: "Orange"
+    slug: "orangees"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Orange"
+    safe_domain: "orange.es.example"
     spoof_domains:
-      - "iberiacloud-sso-clave.test"
-      - "portal-iberiacloud.invalid"
+      - "orange-factura-aviso.test"
+      - "mi-orange-acceso.invalid"
+
+  - name: "Microsoft"
+    slug: "microsoftes"
+    topics: ["credential_expiry", "mfa_verification"]
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
+    spoof_domains:
+      - "microsoft365-clave-es.test"
+      - "acceso-office-es.invalid"
 
   - name: "El Corte Ingles"
     slug: "elcorteingles"
@@ -128,11 +223,29 @@ brands:
       - "eci-pedido-cargo.test"
       - "sorteo-elcorteingles.invalid"
 
-  - name: "HolaRed"
-    slug: "holared"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "HolaAuth"
-    safe_domain: "holared.example.org"
+  - name: "Amazon"
+    slug: "amazones"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "Amazon"
+    safe_domain: "amazon.es.example"
     spoof_domains:
-      - "holared-soporte-cuenta.test"
-      - "video-holared-acceso.invalid"
+      - "amazon-pedido-retencion.test"
+      - "premio-amazon-es.invalid"
+
+  - name: "Netflix"
+    slug: "netflixes"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
+    spoof_domains:
+      - "netflix-pago-rechazado.test"
+      - "renovar-netflix-es.invalid"
+
+  - name: "Instagram"
+    slug: "instagrames"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
+    spoof_domains:
+      - "instagram-soporte-es.test"
+      - "video-ig-privado-es.invalid"

@@ -5,31 +5,54 @@ phone_subscriber_digits: 3
 currency_symbol: "SAR "
 
 small_amounts:
+  - "SAR 7.50"
   - "SAR 9.50"
+  - "SAR 11.25"
   - "SAR 12.00"
+  - "SAR 14.50"
   - "SAR 15.75"
+  - "SAR 18.00"
   - "SAR 19.00"
+  - "SAR 22.50"
   - "SAR 24.00"
+  - "SAR 28.00"
+  - "SAR 34.50"
 
 large_amounts:
+  - "SAR 290.00"
   - "SAR 450.00"
+  - "SAR 685.00"
   - "SAR 980.00"
+  - "SAR 1,420.00"
   - "SAR 1,850.00"
+  - "SAR 2,640.00"
   - "SAR 3,600.00"
+  - "SAR 5,150.00"
   - "SAR 7,200.00"
+  - "SAR 11,400.00"
+  - "SAR 16,800.00"
 
 tracking_prefixes:
   - "SA"
   - "SPL"
   - "ARX"
+  - "SMSA"
+  - "DHL"
 
 deadlines:
   - "18:00 AST today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Thursday 17:00"
+  - "Sunday 09:00"
+  - "31 March"
   - "30 June"
+  - "30 September"
+  - "15 December"
 
 person_names:
   - "Omar Al-Harbi"
@@ -40,20 +63,42 @@ person_names:
   - "Reem Al-Shehri"
   - "Tariq Al-Ghamdi"
   - "Lina Al-Mutairi"
+  - "Abdullah Al-Shammari"
+  - "Maha Al-Subaie"
+  - "Salman Al-Anazi"
+  - "Huda Al-Maliki"
+  - "Yasser Al-Juhani"
+  - "Abeer Al-Rashid"
+  - "Majed Al-Yami"
+  - "Dana Al-Tamimi"
+  - "Fahad Al-Dossary"
+  - "Lamia Al-Sulaiman"
 
 malicious_url_paths:
   - "/customs-fee-sa"
+  - "/spl/national-address-fee"
   - "/verify-nafath-id"
   - "/card-hold-alert"
+  - "/mada/device-confirm"
   - "/vat-refund-claim"
+  - "/zatca/iban-refund"
   - "/dispute-sadad-bill"
+  - "/billing/cancel-debit"
+  - "/sso/password-expiry"
+  - "/appeal/account-status"
+  - "/rewards/voucher-draw"
+  - "/media/private-clip"
 
 safe_url_paths:
   - "/track-shipment"
+  - "/parcels/status"
   - "/portal/overview"
   - "/statements"
   - "/orders"
+  - "/invoices"
   - "/support"
+  - "/security/guidance"
+  - "/portal/maintenance"
 
 brands:
   - name: "SPL Saudi Post"
@@ -64,6 +109,7 @@ brands:
     spoof_domains:
       - "spl-parcel-fee-sa.test"
       - "delivery-splonline-sa.invalid"
+      - "subul-address-pay.test"
 
   - name: "Aramex"
     slug: "aramex"
@@ -74,6 +120,15 @@ brands:
       - "aramex-customs-pay.test"
       - "track-aramex-shipment.invalid"
 
+  - name: "SMSA Express"
+    slug: "smsa"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "SMSA"
+    safe_domain: "smsaexpress.com.example"
+    spoof_domains:
+      - "smsa-clearance-fee-sa.test"
+      - "shipment-smsa-hold.invalid"
+
   - name: "Al Rajhi Bank"
     slug: "alrajhi"
     topics: ["banking_alert", "mfa_verification"]
@@ -82,10 +137,29 @@ brands:
     spoof_domains:
       - "alrajhi-security-check.test"
       - "verify-alrajhibank-sa.invalid"
+      - "aman-alrajhi-auth.test"
+
+  - name: "SNB AlAhli"
+    slug: "snbalahli"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "SNB"
+    safe_domain: "alahli.com.example"
+    spoof_domains:
+      - "snb-mada-card-hold.test"
+      - "alahli-online-verify.invalid"
+
+  - name: "Riyad Bank"
+    slug: "riyadbank"
+    topics: ["banking_alert"]
+    sms_sender_id: "RiyadBank"
+    safe_domain: "riyadbank.com.example"
+    spoof_domains:
+      - "riyadbank-alert-sa.test"
+      - "auth-riyadonline.invalid"
 
   - name: "STC Bank"
     slug: "stcbank"
-    topics: ["banking_alert"]
+    topics: ["banking_alert", "invoice_billing"]
     sms_sender_id: "STCBank"
     safe_domain: "stcbank.com.sa.example"
     spoof_domains:
@@ -110,14 +184,14 @@ brands:
       - "sec-bill-credit-sa.test"
       - "invoice-alkahraba.invalid"
 
-  - name: "RiyadhCloud IT"
-    slug: "riyadhcloud"
+  - name: "Microsoft"
+    slug: "microsoftsa"
     topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "RiyadhIT"
-    safe_domain: "riyadhcloud.sa.example"
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
     spoof_domains:
-      - "riyadhcloud-sso-verify.test"
-      - "portal-riyadhcloud.invalid"
+      - "microsoft365-sso-sa.test"
+      - "office-verify-sa.invalid"
 
   - name: "Jarir Bookstore"
     slug: "jarir"
@@ -128,11 +202,29 @@ brands:
       - "jarir-invoice-cancel.test"
       - "jarir-prize-draw.invalid"
 
-  - name: "MajlisSocial"
-    slug: "majlissocial"
-    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "MajlisID"
-    safe_domain: "majlissocial.example.org"
+  - name: "Noon"
+    slug: "noonsa"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "Noon"
+    safe_domain: "noon.com.example"
     spoof_domains:
-      - "majlissocial-support-sa.test"
-      - "clip-majlissocial-login.invalid"
+      - "noon-order-verify-sa.test"
+      - "gift-voucher-noon.invalid"
+
+  - name: "Netflix"
+    slug: "netflixsa"
+    topics: ["invoice_billing", "credential_expiry"]
+    sms_sender_id: "Netflix"
+    safe_domain: "netflix.com.example"
+    spoof_domains:
+      - "netflix-card-declined-sa.test"
+      - "renew-netflix-sa.invalid"
+
+  - name: "Instagram"
+    slug: "instagramsa"
+    topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
+    spoof_domains:
+      - "instagram-support-sa.test"
+      - "reels-ig-tagged-sa.invalid"

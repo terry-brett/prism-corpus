@@ -5,31 +5,54 @@ phone_subscriber_digits: 2
 currency_symbol: "¥"
 
 small_amounts:
+  - "¥280"
   - "¥330"
+  - "¥390"
   - "¥440"
+  - "¥500"
   - "¥550"
   - "¥660"
+  - "¥770"
   - "¥880"
+  - "¥990"
+  - "¥1,100"
+  - "¥1,320"
 
 large_amounts:
+  - "¥9,800"
   - "¥14,800"
+  - "¥22,400"
   - "¥29,500"
+  - "¥42,000"
   - "¥54,000"
+  - "¥76,500"
   - "¥98,000"
+  - "¥138,000"
   - "¥185,000"
+  - "¥248,000"
+  - "¥360,000"
 
 tracking_prefixes:
   - "JP"
   - "YMT"
   - "SGW"
+  - "YPK"
+  - "DHL"
 
 deadlines:
   - "18:00 JST today"
+  - "21:00 tonight"
   - "23:59 tonight"
+  - "within 2 hours"
+  - "within 12 hours"
   - "within 24 hours"
   - "within 48 hours"
   - "Friday 17:00"
+  - "Monday 09:00"
   - "15 March"
+  - "31 May"
+  - "30 September"
+  - "15 December"
 
 person_names:
   - "Haruto Sato"
@@ -40,20 +63,44 @@ person_names:
   - "Aoi Ito"
   - "Kaito Yamamoto"
   - "Sakura Nakamura"
+  - "Riku Kobayashi"
+  - "Mei Kato"
+  - "Yuto Yoshida"
+  - "Mio Yamada"
+  - "Haruki Sasaki"
+  - "Koharu Yamaguchi"
+  - "Daiki Matsumoto"
+  - "Akari Inoue"
+  - "Kenta Kimura"
+  - "Nanami Hayashi"
+  - "Shohei Shimizu"
+  - "Yuna Mori"
 
 malicious_url_paths:
   - "/redelivery-fee-jp"
+  - "/fuzai/rebook-charge"
   - "/account-auth-check"
   - "/card-stop-verify"
+  - "/3dsecure/session-confirm"
   - "/etax-kanpu-claim"
+  - "/refund/bank-register"
   - "/cancel-billing-jp"
+  - "/payment/stop-withdrawal"
+  - "/sso/password-renew"
+  - "/appeal/account-freeze"
+  - "/campaign/point-claim"
+  - "/media/tagged-clip"
 
 safe_url_paths:
   - "/tracking"
+  - "/luggage/status"
   - "/mypage/status"
   - "/statements"
   - "/orders"
+  - "/receipts"
   - "/support/inquiry"
+  - "/security/notices"
+  - "/portal/maintenance"
 
 brands:
   - name: "Japan Post"
@@ -64,6 +111,7 @@ brands:
     spoof_domains:
       - "japanpost-redelivery-fee.test"
       - "yuupack-hold-jp.invalid"
+      - "fuzai-japanpost-pay.test"
 
   - name: "Yamato Transport"
     slug: "kuronekoyamato"
@@ -74,6 +122,15 @@ brands:
       - "yamato-nimotsu-fee.test"
       - "taqbin-verify-jp.invalid"
 
+  - name: "Sagawa Express"
+    slug: "sagawa"
+    topics: ["parcel_delivery"]
+    sms_sender_id: "Sagawa"
+    safe_domain: "sagawa-exp.co.jp.example"
+    spoof_domains:
+      - "sagawa-fuzai-nimotsu.test"
+      - "smartclub-sagawa-jp.invalid"
+
   - name: "MUFG Bank"
     slug: "mufg"
     topics: ["banking_alert", "mfa_verification"]
@@ -83,14 +140,51 @@ brands:
       - "mufg-direct-security.test"
       - "verify-mufg-jp.invalid"
 
-  - name: "Rakuten Card"
-    slug: "rakutencard"
+  - name: "SMBC"
+    slug: "smbc"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "SMBC"
+    safe_domain: "smbc.co.jp.example"
+    spoof_domains:
+      - "smbc-vpass-verify-jp.test"
+      - "olive-smbc-security.invalid"
+
+  - name: "PayPay Bank"
+    slug: "paypaybank"
+    topics: ["banking_alert", "mfa_verification"]
+    sms_sender_id: "PayPayBk"
+    safe_domain: "paypay-bank.co.jp.example"
+    spoof_domains:
+      - "paypaybank-limit-alert.test"
+      - "auth-paypay-jp.invalid"
+
+  - name: "AEON Card"
+    slug: "aeoncard"
     topics: ["banking_alert", "invoice_billing"]
+    sms_sender_id: "AEONCard"
+    safe_domain: "aeon.co.jp.example"
+    spoof_domains:
+      - "aeoncard-use-confirm.test"
+      - "mypage-aeon-jp.invalid"
+
+  - name: "Rakuten"
+    slug: "rakuten"
+    topics: ["banking_alert", "invoice_billing", "prize_giveaway"]
     sms_sender_id: "Rakuten"
-    safe_domain: "rakuten-card.co.jp.example"
+    safe_domain: "rakuten.co.jp.example"
     spoof_domains:
       - "rakutencard-stop-alert.test"
       - "enavi-rakuten-check.invalid"
+      - "rakuten-point-gift.test"
+
+  - name: "JR East"
+    slug: "jreast"
+    topics: ["invoice_billing", "banking_alert"]
+    sms_sender_id: "JREast"
+    safe_domain: "jreast.co.jp.example"
+    spoof_domains:
+      - "eki-net-jreast-charge.test"
+      - "suica-autopay-verify.invalid"
 
   - name: "e-Tax NTA Japan"
     slug: "etaxnta"
@@ -110,29 +204,38 @@ brands:
       - "tepco-denki-subsidy.test"
       - "kurashi-tepco-bill.invalid"
 
-  - name: "SakuraCloud IT"
-    slug: "sakuracloud"
+  - name: "Microsoft"
+    slug: "microsoftjp"
     topics: ["credential_expiry", "mfa_verification"]
-    sms_sender_id: "SakuraIT"
-    safe_domain: "sakuracloud.jp.example"
+    sms_sender_id: "MSFTAuth"
+    safe_domain: "microsoft.com.example"
     spoof_domains:
-      - "sakuracloud-sso-expiry.test"
-      - "portal-sakuracloud.invalid"
+      - "microsoft365-sso-jp.test"
+      - "office-auth-jp.invalid"
 
-  - name: "BicCamera"
-    slug: "biccamera"
-    topics: ["invoice_billing", "prize_giveaway"]
-    sms_sender_id: "BicCam"
-    safe_domain: "biccamera.com.example"
+  - name: "Mercari"
+    slug: "mercari"
+    topics: ["invoice_billing", "prize_giveaway", "account_verification"]
+    sms_sender_id: "Mercari"
+    safe_domain: "jp.mercari.com.example"
     spoof_domains:
-      - "biccamera-order-check.test"
-      - "biccamera-point-gift.invalid"
+      - "mercari-limit-appeal.test"
+      - "merpay-coupon-jp.invalid"
 
-  - name: "KizunaSocial"
-    slug: "kizunasocial"
+  - name: "Amazon"
+    slug: "amazonjp"
+    topics: ["invoice_billing", "parcel_delivery", "prize_giveaway"]
+    sms_sender_id: "Amazon"
+    safe_domain: "amazon.co.jp.example"
+    spoof_domains:
+      - "amazon-jp-order-hold.test"
+      - "gift-amazon-jp.invalid"
+
+  - name: "Instagram"
+    slug: "instagramjp"
     topics: ["mfa_verification", "prize_giveaway", "social_curiosity_lure", "account_verification"]
-    sms_sender_id: "KizunaID"
-    safe_domain: "kizunasocial.example.org"
+    sms_sender_id: "Instagram"
+    safe_domain: "instagram.com.example"
     spoof_domains:
-      - "kizunasocial-safety-jp.test"
-      - "clip-kizunasocial-login.invalid"
+      - "instagram-support-jp.test"
+      - "reels-ig-tagged-jp.invalid"
