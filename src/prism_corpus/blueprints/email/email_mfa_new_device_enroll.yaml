@@ -1,0 +1,73 @@
+# Email Blueprint: Unauthorised MFA device enrolment panic lure vs monthly security summary
+# Provenance: Hoxhunt MFA/security-alert simulations; APWG credential-harvesting email trends
+blueprint_id: email_mfa_new_device_enroll
+version: "1.0"
+channel: email
+topic: mfa_verification
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Sender email address"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Account or identity provider"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Account holder name"
+  otp_code:
+    slot_type: otp_code
+    required: true
+    description: "Six-digit enrolment or reference code"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Revocation deadline or summary date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged device revocation link"
+
+malicious:
+  sender_slot: sender
+  subject_template: "Security Alert: New authenticator enrolled on your {brand} account"
+  body_template: |
+    Dear Account Holder,
+
+    A new mobile authenticator device (session code {otp_code}) was just added
+    to your {brand} profile.
+
+    If you did not authorise this change, log in urgently {deadline} and enter
+    code {otp_code} to revoke access before your credentials are locked:
+
+    {url}
+
+    {brand} Security Operations
+  indicators:
+    - impersonation
+    - generic_greeting
+    - urgency
+    - credential_verification
+    - link_pressure
+    - suspicious_link
+    - auth_header_failure
+
+safe_twin:
+  sender_slot: sender
+  subject_template: "Your monthly {brand} account security summary ({deadline})"
+  body_template: |
+    Hi {recipient_name},
+
+    Here is your routine {brand} security check-in as of {deadline}:
+    two-factor authentication remains active on your registered device and no
+    unusual sign-in activity was recorded this month.
+
+    No action is required. Remember that {brand} will never email you asking
+    for your password or verification codes.
+
+    Best regards,
+    {brand} Trust Team
+  indicators: []

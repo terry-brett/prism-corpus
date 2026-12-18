@@ -1,0 +1,56 @@
+# SMS Blueprint: Missed courier rebooking fee lure vs safe-place delivery confirmation
+# Provenance: Hoxhunt delivery smishing; APWG missed-parcel address/card harvesting archetype
+blueprint_id: sms_missed_courier_reschedule
+version: "1.0"
+channel: sms
+topic: parcel_delivery
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "SMS sender ID or mobile number"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Courier or postal operator"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Recipient display name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Consignment tracking ID"
+  fee_amount:
+    slot_type: currency_amount
+    required: true
+    description: "Rebooking fee"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Depot return deadline or delivery timestamp"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged rebooking link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Sorry we missed you, {recipient_name}. Parcel {tracking_id} will
+    be returned to depot unless you confirm your address and {fee_amount}
+    rebooking fee {deadline}: {url}
+  indicators:
+    - impersonation
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Hi {recipient_name}, parcel {tracking_id} was delivered to your
+    designated safe place on {deadline}. Thanks for using {brand}.
+  indicators: []

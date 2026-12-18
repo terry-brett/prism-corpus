@@ -1,0 +1,70 @@
+# Email Blueprint: Shared e-signature document credential lure vs archived document notice
+# Provenance: Hoxhunt corporate document-share simulation; Champa et al. (2024) phishing emails
+blueprint_id: email_shared_document_signature
+version: "1.0"
+channel: email
+topic: credential_expiry
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Sender email address"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Cloud workspace or e-signature service"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Recipient full name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Document envelope ID"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Signature deadline or archive date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged document login link"
+
+malicious:
+  sender_slot: sender
+  subject_template: "URGENT: Sign confidential document #{tracking_id} via {brand} ({deadline})"
+  body_template: |
+    Hello {recipient_name},
+
+    A confidential compliance agreement (Envelope #{tracking_id}) requires your
+    immediate signature via {brand} before {deadline}.
+
+    Sign in with your workspace email and password to review and authorise the
+    document now:
+
+    {url}
+
+    Failure to complete verification on time will delay contract processing.
+  indicators:
+    - impersonation
+    - urgency
+    - credential_verification
+    - link_pressure
+    - suspicious_link
+    - auth_header_failure
+
+safe_twin:
+  sender_slot: sender
+  subject_template: "Completed document #{tracking_id} filed in {brand}"
+  body_template: |
+    Hi {recipient_name},
+
+    This is an automated confirmation that completed document #{tracking_id}
+    was archived in your {brand} workspace folder on {deadline}.
+
+    All signatures are finalised and no further action is needed from you.
+
+    Kind regards,
+    {brand} Document Services
+  indicators: []

@@ -1,0 +1,53 @@
+# SMS Blueprint: Noisy prize/voucher draw smishing vs routine loyalty points update
+# Provenance: Almeida et al. (2011, ACM DOCENG) SMS Spam Collection; Mishra & Soni (2022) prize lures
+blueprint_id: sms_prize_voucher_draw
+version: "1.0"
+channel: sms
+topic: prize_giveaway
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "SMS sender ID or mobile number"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Retailer or platform name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Draw code or order reference"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Claimed prize value"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Claim expiry time"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged prize claim link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    WINNER ALERT!! Your mobile number won a {amount} {brand} reward (Code
+    #{tracking_id})! Confirm your bank card {deadline} to claim NOW: {url}
+  indicators:
+    - impersonation
+    - too_good_to_be_true
+    - poor_formatting
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Thank you for your recent purchase (#{tracking_id}). Your loyalty
+    points balance as of {deadline} is available in the {brand} app.
+  indicators: []

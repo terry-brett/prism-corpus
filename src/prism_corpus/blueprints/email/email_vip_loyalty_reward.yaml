@@ -1,0 +1,77 @@
+# Email Blueprint: Noisy ALL-CAPS unclaimed VIP reward spam vs clean preference summary
+# Provenance: Champa et al. (2024) CEAS_08/TREC_06 promotional spam; MsgVerify jackpot/bonus emails
+blueprint_id: email_vip_loyalty_reward
+version: "1.0"
+channel: email
+topic: prize_giveaway
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Sender email address"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Retailer or consumer platform"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Customer display name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Voucher code or membership reference"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Claimed reward or bonus value"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Expiry cut-off or summary date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged prize claim link"
+
+malicious:
+  sender_slot: sender
+  subject_template: "[FINAL NOTICE] CLAIM YOUR {amount} {brand} CASH VOUCHER NOW!!"
+  body_template: |
+    DEAR VALUED WINNER,
+
+    CONGRATULATIONS!! YOUR EMAIL WAS SELECTED FOR AN UNCLAIMED {amount}
+    {brand} REWARD VOUCHER (CODE #{tracking_id})!!
+
+    ENTER YOUR CARD DETAILS {deadline} TO COVER VERIFICATION AND UNLOCK YOUR
+    PAYOUT IMMEDIATELY:
+
+    {url}
+
+    ACT FAST BEFORE THIS EXCLUSIVE REWARD EXPIRES!!
+  indicators:
+    - impersonation
+    - generic_greeting
+    - too_good_to_be_true
+    - poor_formatting
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+    - auth_header_failure
+
+safe_twin:
+  sender_slot: sender
+  subject_template: "Your {brand} communication preferences (#{tracking_id})"
+  body_template: |
+    Hello {recipient_name},
+
+    This email confirms that your {brand} member preferences (reference
+    #{tracking_id}) were reviewed on {deadline} and remain unchanged.
+
+    You can update your newsletter options anytime from your account settings.
+
+    Thank you,
+    {brand} Membership Team
+  indicators: []

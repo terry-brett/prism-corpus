@@ -1,0 +1,46 @@
+# SMS Blueprint: KYC / account verification expiry smishing vs annual review confirmation
+# Provenance: Mishra & Soni (2022) Smishing Dataset KYC-block archetype; MsgVerify SIM/KYC mocks
+blueprint_id: sms_kyc_wallet_expiry
+version: "1.0"
+channel: sms
+topic: banking_alert
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "SMS sender ID or mobile number"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Bank, wallet, or financial service name"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Account block deadline or review date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged KYC verification link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    URGENT NOTICE: Dear Customer, your {brand} account KYC verification has
+    EXPIRED and access will be BLOCKED {deadline}. Complete verification NOW:
+    {url}
+  indicators:
+    - impersonation
+    - generic_greeting
+    - poor_formatting
+    - urgency
+    - credential_verification
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Thank you for completing your routine account review. Your profile
+    details remain active as of {deadline} and no action is required.
+  indicators: []

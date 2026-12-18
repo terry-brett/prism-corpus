@@ -1,0 +1,51 @@
+# SMS Blueprint: Tax / penalty enforcement intimidation vs payment receipt confirmation
+# Provenance: MsgVerify HMRC/IRS/PCN penalty mocks; APWG government impersonation taxonomy
+blueprint_id: sms_tax_penalty_notice
+version: "1.0"
+channel: sms
+topic: tax_rebate
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "SMS sender ID or mobile number"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Tax authority or public utility name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Notice or payment reference number"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Penalty balance or confirmed payment amount"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Enforcement deadline or payment date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged settlement link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    {brand} NOTICE: Case #{tracking_id} shows an overdue penalty of {amount}.
+    Pay {deadline} at {url} to avoid legal enforcement and surcharge fees.
+  indicators:
+    - impersonation
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    {brand}: Payment of {amount} for reference #{tracking_id} was received on
+    {deadline}. No further action is required.
+  indicators: []

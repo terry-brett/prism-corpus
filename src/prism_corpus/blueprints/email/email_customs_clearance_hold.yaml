@@ -1,0 +1,76 @@
+# Email Blueprint: International customs duty detention lure vs duties-prepaid transit update
+# Provenance: Champa et al. (2024) CEAS/TREC shipping lures; MsgVerify parcel customs phishing
+blueprint_id: email_customs_clearance_hold
+version: "1.0"
+channel: email
+topic: parcel_delivery
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Sender email address"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Courier or freight operator"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Recipient full name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Waybill or tracking number"
+  fee_amount:
+    slot_type: currency_amount
+    required: true
+    description: "Claimed customs handling duty"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Clearance cut-off or delivery date"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged customs fee payment link"
+
+malicious:
+  sender_slot: sender
+  subject_template: "{brand} Customs Hold: Shipment {tracking_id} requires {fee_amount} fee"
+  body_template: |
+    Dear Consignee,
+
+    International shipment {tracking_id} handled by {brand} has been detained
+    at customs pending a mandatory {fee_amount} clearance charge.
+
+    Complete card payment {deadline} to prevent warehouse storage penalties and
+    automatic return of your parcel:
+
+    {url}
+
+    {brand} Customs Brokerage
+  indicators:
+    - impersonation
+    - generic_greeting
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+    - auth_header_failure
+
+safe_twin:
+  sender_slot: sender
+  subject_template: "{brand} shipment {tracking_id} has cleared customs"
+  body_template: |
+    Hi {recipient_name},
+
+    Good news—your {brand} shipment {tracking_id} cleared customs inspection
+    with all sender duties settled and remains on schedule for delivery on
+    {deadline}.
+
+    No payment or action is required from you.
+
+    Best wishes,
+    {brand} Customer Care
+  indicators: []

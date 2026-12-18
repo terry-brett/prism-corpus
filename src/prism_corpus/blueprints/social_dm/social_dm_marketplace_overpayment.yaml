@@ -1,0 +1,56 @@
+# Social DM Blueprint: Marketplace escrow release-fee scam vs normal buyer availability enquiry
+# Provenance: Peer-to-peer marketplace payment-release DM scam; MsgVerify buyer payment mocks
+blueprint_id: social_dm_marketplace_overpayment
+version: "1.0"
+channel: social_dm
+topic: invoice_billing
+
+slots:
+  sender:
+    slot_type: sender_address
+    required: true
+    description: "Social or marketplace handle"
+  brand:
+    slot_type: brand_name
+    required: true
+    description: "Marketplace or payment platform"
+  recipient_name:
+    slot_type: person_name
+    required: true
+    description: "Seller display name"
+  tracking_id:
+    slot_type: tracking_id
+    required: true
+    description: "Listing or escrow transfer reference"
+  amount:
+    slot_type: currency_amount
+    required: true
+    description: "Pending buyer payment amount"
+  deadline:
+    slot_type: date_deadline
+    required: true
+    description: "Escrow expiry or pickup day"
+  url:
+    slot_type: defanged_url
+    required: true
+    description: "RFC 2606 defanged payment release link"
+
+malicious:
+  sender_slot: sender
+  body_template: >-
+    {brand} Marketplace Alert: A buyer sent {amount} for listing #{tracking_id},
+    {recipient_name}! Enter your debit card details {deadline} to release the
+    funds into your bank account: {url}
+  indicators:
+    - impersonation
+    - urgency
+    - financial_or_personal_info
+    - link_pressure
+    - suspicious_link
+
+safe_twin:
+  sender_slot: sender
+  body_template: >-
+    Hi {recipient_name}, saw your listing #{tracking_id} on {brand}—is it still
+    available for collection on {deadline}?
+  indicators: []
